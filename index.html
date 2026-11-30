@@ -465,7 +465,7 @@ button.danger{background:var(--mark)!important;color:#fff!important;border-color
 #shMeas.lk{font-family:var(--s-text)}
 #show.lk .sh-row,#show.lk .sh-w.past,#show.lk .e-main.dim,#show.lk .im-miss,#show.lk .pv-empty{color:var(--s-dim)!important}
 #show.lk .sh-row.cur,#show.lk .mk-tx{color:var(--s-ink)!important}
-#show.lk .sh-lab,#show.lk .sh-vn,#show.lk .th-w,#show.lk .t-ref,#show.lk .f-ref,#show.lk .e-lab,.lk .rd-ref{color:var(--s-acc);font-family:var(--s-ui)}
+#show.lk .sh-lab,#show.lk .sh-vn,#show.lk .th-w,#show.lk .t-ref,#show.lk .f-ref,#show.lk .e-lab,.lk .rd-ref,.lk .mk-ref{color:var(--s-acc);font-family:var(--s-ui)}
 #show.lk .sh-vn{font-weight:600}
 #show.lk .sh-w.on{color:var(--s-acc)}
 #show.lk .th-i{border-left-color:var(--s-line);color:var(--s-ink)}
@@ -581,6 +581,11 @@ html:fullscreen #hallTip{display:none}
 .bimgw img{max-height:70px;max-width:120px;object-fit:contain;background:#111;border:1px solid #555}
 .bimgw .filebtn{background:#000;color:#fff;border-color:#555;font-size:13px}
 .bsl .bovr{background:#000;color:#D9A441;border-color:#555;padding:0 6px;font-size:12px;margin-left:6px}
+.bsl .bvr{font:13px var(--f-ui);color:#BFBFBF;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bsl .bvr select{display:inline-block;width:auto;min-width:4.6em;padding:3px 24px 3px 8px;background-repeat:no-repeat;background-position:right 7px center}
+.bsl .bvr .dim{opacity:.7}
+.bsl .bvx{background:#000;color:#D9A441;border:1px solid #555;border-radius:5px;padding:1px 8px;font-size:12px;cursor:pointer}
+.mk-ref{display:inline-block;font:700 .5em/1.2 Arial,Helvetica,sans-serif;color:#D9A441;letter-spacing:.03em;margin-bottom:.5em}
 .sld img.sth{display:block;max-height:64px;max-width:100%;object-fit:contain;margin-bottom:3px}
 .sld .ed{position:absolute;right:30px;bottom:4px;color:#D9A441;font:700 9.5px Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;pointer-events:none}
 /* the ribbon shows each slide in the chosen look of the hall screen */
@@ -601,6 +606,8 @@ html:fullscreen #hallTip{display:none}
 .bsl .bref{color:var(--ink-2);font-family:var(--f-ui)}
 .bsl .warn{color:var(--mark)}
 .bsl .bovr{background:var(--card);color:var(--ink);border-color:var(--line-2)}
+.bsl .bvr{color:var(--ink-2)}
+.bsl .bvx{background:var(--card);color:var(--ink);border-color:var(--line-2)}
 .bmks label{color:var(--ink);font-family:var(--f-text)}
 .bimgw img{background:var(--card);border-color:var(--line-2)}
 .bimgw .filebtn{background:var(--card);color:var(--ink);border-color:var(--line-2)}
@@ -1337,7 +1344,7 @@ body.kf-on{overflow:hidden}
 </head>
 <body>
 <div id="app"></div>
-<script id="appjs">var __MARKUP__="<div id=\"lib\">\n  <header class=\"lhead\"><button id=\"lMenu\" type=\"button\" title=\"Меню\" aria-label=\"Меню библиотеки\">☰</button><button id=\"lHome\" type=\"button\" title=\"На главную\" aria-label=\"На главную\">⌂</button><div id=\"lCont\"></div><button id=\"lTalks\" type=\"button\" title=\"Конспекты чужих проповедей\">Конспекты</button><div id=\"lProg\"></div><span id=\"libSt\" role=\"status\"></span><button id=\"btnTheme\" class=\"thm\" title=\"Ночной режим\">☾</button></header><div id=\"lBack\"></div><nav id=\"lDrawer\" aria-label=\"Меню библиотеки\"><div class=\"ldt\"><span class=\"brand\">VDMA</span><button type=\"button\" class=\"pclose\" id=\"lClose\" aria-label=\"Закрыть меню\">×</button></div><div class=\"lmotto\"><b>Слово Господне пребывает вовек</b><i>Verbum Domini Manet in Aeternum</i><i>Ис. 40:8; 1 Пет. 1:25</i></div><div class=\"lver\">версия 26.11 · 50</div><button id=\"btnSync\" class=\"stdonly\" data-s=\"off\">Синхронизация</button><button id=\"btnBackup\" class=\"cloudonly\">Скачать всю библиотеку</button><label class=\"filebtn cloudonly\" title=\"Файл, скачанный кнопкой «Скачать всю библиотеку»\">Загрузить библиотеку из файла<input id=\"impAll\" type=\"file\" accept=\".json,application/json\"></label><button id=\"btnHelp2\">Справка</button></nav>\n  <div id=\"libBody\"><aside id=\"bookList\" aria-label=\"Книги\"></aside><div id=\"bookPage\"></div></div>\n</div>\n<div id=\"work\">\n<header>\n  <button id=\"btnLib\" class=\"cloudonly\" title=\"На главную\">Главная</button>\n  <input id=\"title\" aria-label=\"Название отрывка\" placeholder=\"Отрывок, например: Римлянам 5:1–5\">\n  <span class=\"seg wideonly\" id=\"modeSeg\" role=\"group\" aria-label=\"Режим работы\"><button id=\"gStudy\" title=\"Изучение (1)\">Изучение</button><button id=\"gSermon\" title=\"Проповедь (2)\">Проповедь</button></span>\n  <button id=\"btnStatus\" class=\"cloudonly\"></button>\n  <button id=\"btnSheet\" class=\"cloudonly studyonly\">Лист книги</button>\n  <button id=\"btnUndo\" title=\"Отменить последнее действие (Ctrl+Z)\">Отменить</button>\n  <button id=\"btnSave\" class=\"wideonly studyonly\">Сохранить в файл</button>\n  <label class=\"filebtn localonly studyonly\">Открыть файл<input id=\"fileIn\" type=\"file\" accept=\".json,application/json\"></label>\n  <button id=\"btnPng\" class=\"wideonly studyonly\">Схема картинкой (PNG)</button>\n  <span class=\"fsz wideonly sermononly\" title=\"Размер шрифта на экране зала\">Шрифт <button id=\"fsDn\" aria-label=\"Шрифт на экране мельче\">−</button><b id=\"fsVal\">100%</b><button id=\"fsUp\" aria-label=\"Шрифт на экране крупнее\">+</button></span><span class=\"fsz wideonly sermononly\" title=\"Вид экрана зала\">Экран <select id=\"shLook\" aria-label=\"Вид экрана зала\"><option value=\"dark\">тёмный</option><option value=\"light\">светлый</option></select></span>\n  <button id=\"btnShow\" class=\"wideonly sermononly on\" title=\"Слайды на весь экран (P)\">▶ Показ</button>\n  <button id=\"btnKaf\" class=\"wideonly sermononly\" title=\"Ваш текст по блокам во время проповеди: крупно, со слайдом и таймером\">Кафедра</button>\n  <button id=\"btnDocx\" class=\"wideonly sermononly\">Текст в Word</button>\n  <button id=\"btnExport\" class=\"cloudonly wideonly sermononly\" title=\"Отдельный файл для показа в зале, работает без интернета\">Файл для зала</button>\n  <button id=\"btnHelp\" class=\"wideonly\">Справка</button>\n  <span id=\"cloudSt\" class=\"cloudonly\"></span>\n  <span id=\"status\" role=\"status\"></span>\n</header>\n<nav id=\"ptabs\"><button data-p=\"text\">Текст</button><button data-p=\"field\">Разбор</button><button data-p=\"notes\">Заметки</button></nav>\n\n<main id=\"main\">\n  <section id=\"left\" aria-label=\"Исходный текст\">\n    <div class=\"phead\">\n      <h2>Текст</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Что делает клик по слову\"><button id=\"tCut\">Резать</button><button id=\"tNote\">Заметки к словам</button></span>\n      <button id=\"btnEdit\" class=\"ghost\">Изменить текст</button>\n    </div>\n    <div class=\"phead\" id=\"srcTools\">\n      <button id=\"cutVerses\">Резать по стихам</button>\n      <button id=\"cutPunct\">По знакам препинания</button>\n      <button id=\"cutReset\" class=\"ghost\">Убрать все разрезы</button>\n    </div>\n    <div class=\"pbody\"><div id=\"srcWrap\"><div id=\"src\"></div><svg id=\"srcMarks\" aria-hidden=\"true\"></svg></div><div id=\"markList\"></div></div>\n    <div id=\"selBar\"></div>\n    <div id=\"srcEdit\">\n      <textarea id=\"srcText\" aria-label=\"Исходный текст\" placeholder=\"Вставьте сюда текст (Синодальный перевод). Номера стихов можно оставить: они станут маленькими цифрами.\"></textarea>\n      <div class=\"rowb\">\n        <button id=\"srcApply\" class=\"on\">Готово</button>\n        <button id=\"srcCancel\">Отмена</button>\n      </div>\n      <div style=\"color:var(--ink-2);font-size:12px\">Разрезы, заметки и текст проповеди сохранятся. Пропадёт только то, что привязано к удалённым словам. Если что-то пошло не так, есть кнопка «Отменить».</div>\n    </div>\n    <div class=\"hint\" id=\"srcHint\"></div>\n  </section>\n\n  <section id=\"mid\" aria-label=\"Рабочее поле\">\n    <div class=\"phead\">\n      <h2>Рабочее поле</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Режим\">\n        <button id=\"mStruct\">Структура</button>\n      </span>\n    </div>\n    <div class=\"pbody\" id=\"midBody\">\n      <div id=\"structure\"></div>\n    </div>\n    <div class=\"hint\" id=\"midHint\"></div>\n  </section>\n\n  <section id=\"right\" aria-label=\"Заметки\">\n    <div class=\"phead\"><h2>Заметки</h2></div>\n    <div class=\"pbody\" id=\"noteBody\">\n      <div id=\"noteHead\"></div>\n      <div id=\"scrWrap\">\n        <label for=\"scr\">На экран</label>\n        <textarea id=\"scr\" rows=\"2\" placeholder=\"Короткий тезис к этому слову\"></textarea>\n        <small>Это увидит зал. Заметка ниже остаётся только у вас.</small>\n      </div>\n      <textarea id=\"notes\" aria-label=\"Заметка\"></textarea>\n      <div id=\"noteList\"></div>\n    </div>\n  </section>\n</main>\n<div id=\"sm\">\n  <section id=\"smL\" aria-label=\"Материалы изучения\">\n    <div class=\"phead\"><h2>Из изучения</h2></div>\n    <div class=\"pbody\"><div id=\"smText\" class=\"tool-mark\"><div class=\"smh\">Текст и пометки</div></div><div id=\"smMat\"></div></div>\n  </section>\n  <section id=\"smM\" aria-label=\"Текст проповеди\">\n    <div class=\"phead\"><h2>Текст проповеди</h2><span id=\"smCount\" class=\"snote\"></span><button id=\"smBuild\">Собрать из разбора</button></div>\n    <div class=\"pbody\" id=\"smBody\">\n      <div class=\"sf\"><label for=\"sTheme\">Название</label><input id=\"sTheme\" placeholder=\"Название проповеди. Первый слайд\"><span></span><label class=\"rdl\"><input type=\"checkbox\" id=\"sRead\"><span id=\"sReadT\">После названия показать полный текст отрывка для чтения</span></label></div>\n      <div id=\"smBlocks\"></div>\n      <button id=\"smAdd\" class=\"ghost\">+ Блок</button>\n      <div class=\"sf\" style=\"margin-top:22px\">\n        <label for=\"sMain\">Главная мысль</label><textarea id=\"sMain\" rows=\"2\" placeholder=\"Одно предложение, которое зал должен унести. Предпоследний слайд\"></textarea>\n        <label for=\"sSum\">Итог</label><textarea id=\"sSum\" rows=\"2\" placeholder=\"К чему зовёт текст. Последний слайд\"></textarea>\n      </div>\n    </div>\n  </section>\n  <section id=\"smR\" aria-label=\"Слайды\">\n    <div class=\"phead\"><h2>Слайды</h2></div>\n    <div class=\"pbody\" id=\"smSlides\"></div>\n  </section>\n</div>\n<footer id=\"wfoot\"><span class=\"brand\">VDMA</span><span class=\"wm\">Слово Господне пребывает вовек</span><span class=\"wr\">Ис. 40:8</span></footer>\n</div>\n\n<datalist id=\"rels\">\n  <option value=\"основание\"><option value=\"причина\"><option value=\"следствие\"><option value=\"цель\"><option value=\"результат\">\n  <option value=\"условие\"><option value=\"уступка\"><option value=\"средство\"><option value=\"образ действия\"><option value=\"время\">\n  <option value=\"пояснение\"><option value=\"противопоставление\"><option value=\"ряд\"><option value=\"вывод\"><option value=\"сравнение\">\n</datalist>\n\n<div id=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mTitle\"><div class=\"box\">\n  <h3 id=\"mTitle\"></h3><p id=\"mText\"></p><div id=\"mBody\"></div>\n  <div class=\"rowb\"><button id=\"mCopy\">Скопировать</button><button id=\"mClose\">Закрыть</button></div>\n</div></div>\n\n<div id=\"show\" aria-label=\"Показ на экране\">\n  <div id=\"shBody\"><div id=\"shIn\"></div></div>\n  <div id=\"shThesis\"></div>\n  <div id=\"shCount\"></div>\n</div>\n";
+<script id="appjs">var __MARKUP__="<div id=\"lib\">\n  <header class=\"lhead\"><button id=\"lMenu\" type=\"button\" title=\"Меню\" aria-label=\"Меню библиотеки\">☰</button><button id=\"lHome\" type=\"button\" title=\"На главную\" aria-label=\"На главную\">⌂</button><div id=\"lCont\"></div><button id=\"lTalks\" type=\"button\" title=\"Конспекты чужих проповедей\">Конспекты</button><div id=\"lProg\"></div><span id=\"libSt\" role=\"status\"></span><button id=\"btnTheme\" class=\"thm\" title=\"Ночной режим\">☾</button></header><div id=\"lBack\"></div><nav id=\"lDrawer\" aria-label=\"Меню библиотеки\"><div class=\"ldt\"><span class=\"brand\">VDMA</span><button type=\"button\" class=\"pclose\" id=\"lClose\" aria-label=\"Закрыть меню\">×</button></div><div class=\"lmotto\"><b>Слово Господне пребывает вовек</b><i>Verbum Domini Manet in Aeternum</i><i>Ис. 40:8; 1 Пет. 1:25</i></div><div class=\"lver\">версия 30.11 · 51</div><button id=\"btnSync\" class=\"stdonly\" data-s=\"off\">Синхронизация</button><button id=\"btnBackup\" class=\"cloudonly\">Скачать всю библиотеку</button><label class=\"filebtn cloudonly\" title=\"Файл, скачанный кнопкой «Скачать всю библиотеку»\">Загрузить библиотеку из файла<input id=\"impAll\" type=\"file\" accept=\".json,application/json\"></label><button id=\"btnHelp2\">Справка</button></nav>\n  <div id=\"libBody\"><aside id=\"bookList\" aria-label=\"Книги\"></aside><div id=\"bookPage\"></div></div>\n</div>\n<div id=\"work\">\n<header>\n  <button id=\"btnLib\" class=\"cloudonly\" title=\"На главную\">Главная</button>\n  <input id=\"title\" aria-label=\"Название отрывка\" placeholder=\"Отрывок, например: Римлянам 5:1–5\">\n  <span class=\"seg wideonly\" id=\"modeSeg\" role=\"group\" aria-label=\"Режим работы\"><button id=\"gStudy\" title=\"Изучение (1)\">Изучение</button><button id=\"gSermon\" title=\"Проповедь (2)\">Проповедь</button></span>\n  <button id=\"btnStatus\" class=\"cloudonly\"></button>\n  <button id=\"btnSheet\" class=\"cloudonly studyonly\">Лист книги</button>\n  <button id=\"btnUndo\" title=\"Отменить последнее действие (Ctrl+Z)\">Отменить</button>\n  <button id=\"btnSave\" class=\"wideonly studyonly\">Сохранить в файл</button>\n  <label class=\"filebtn localonly studyonly\">Открыть файл<input id=\"fileIn\" type=\"file\" accept=\".json,application/json\"></label>\n  <button id=\"btnPng\" class=\"wideonly studyonly\">Схема картинкой (PNG)</button>\n  <span class=\"fsz wideonly sermononly\" title=\"Размер шрифта на экране зала\">Шрифт <button id=\"fsDn\" aria-label=\"Шрифт на экране мельче\">−</button><b id=\"fsVal\">100%</b><button id=\"fsUp\" aria-label=\"Шрифт на экране крупнее\">+</button></span><span class=\"fsz wideonly sermononly\" title=\"Вид экрана зала\">Экран <select id=\"shLook\" aria-label=\"Вид экрана зала\"><option value=\"dark\">тёмный</option><option value=\"light\">светлый</option></select></span>\n  <button id=\"btnShow\" class=\"wideonly sermononly on\" title=\"Слайды на весь экран (P)\">▶ Показ</button>\n  <button id=\"btnKaf\" class=\"wideonly sermononly\" title=\"Ваш текст по блокам во время проповеди: крупно, со слайдом и таймером\">Кафедра</button>\n  <button id=\"btnDocx\" class=\"wideonly sermononly\">Текст в Word</button>\n  <button id=\"btnExport\" class=\"cloudonly wideonly sermononly\" title=\"Отдельный файл для показа в зале, работает без интернета\">Файл для зала</button>\n  <button id=\"btnHelp\" class=\"wideonly\">Справка</button>\n  <span id=\"cloudSt\" class=\"cloudonly\"></span>\n  <span id=\"status\" role=\"status\"></span>\n</header>\n<nav id=\"ptabs\"><button data-p=\"text\">Текст</button><button data-p=\"field\">Разбор</button><button data-p=\"notes\">Заметки</button></nav>\n\n<main id=\"main\">\n  <section id=\"left\" aria-label=\"Исходный текст\">\n    <div class=\"phead\">\n      <h2>Текст</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Что делает клик по слову\"><button id=\"tCut\">Резать</button><button id=\"tNote\">Заметки к словам</button></span>\n      <button id=\"btnEdit\" class=\"ghost\">Изменить текст</button>\n    </div>\n    <div class=\"phead\" id=\"srcTools\">\n      <button id=\"cutVerses\">Резать по стихам</button>\n      <button id=\"cutPunct\">По знакам препинания</button>\n      <button id=\"cutReset\" class=\"ghost\">Убрать все разрезы</button>\n    </div>\n    <div class=\"pbody\"><div id=\"srcWrap\"><div id=\"src\"></div><svg id=\"srcMarks\" aria-hidden=\"true\"></svg></div><div id=\"markList\"></div></div>\n    <div id=\"selBar\"></div>\n    <div id=\"srcEdit\">\n      <textarea id=\"srcText\" aria-label=\"Исходный текст\" placeholder=\"Вставьте сюда текст (Синодальный перевод). Номера стихов можно оставить: они станут маленькими цифрами.\"></textarea>\n      <div class=\"rowb\">\n        <button id=\"srcApply\" class=\"on\">Готово</button>\n        <button id=\"srcCancel\">Отмена</button>\n      </div>\n      <div style=\"color:var(--ink-2);font-size:12px\">Разрезы, заметки и текст проповеди сохранятся. Пропадёт только то, что привязано к удалённым словам. Если что-то пошло не так, есть кнопка «Отменить».</div>\n    </div>\n    <div class=\"hint\" id=\"srcHint\"></div>\n  </section>\n\n  <section id=\"mid\" aria-label=\"Рабочее поле\">\n    <div class=\"phead\">\n      <h2>Рабочее поле</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Режим\">\n        <button id=\"mStruct\">Структура</button>\n      </span>\n    </div>\n    <div class=\"pbody\" id=\"midBody\">\n      <div id=\"structure\"></div>\n    </div>\n    <div class=\"hint\" id=\"midHint\"></div>\n  </section>\n\n  <section id=\"right\" aria-label=\"Заметки\">\n    <div class=\"phead\"><h2>Заметки</h2></div>\n    <div class=\"pbody\" id=\"noteBody\">\n      <div id=\"noteHead\"></div>\n      <div id=\"scrWrap\">\n        <label for=\"scr\">На экран</label>\n        <textarea id=\"scr\" rows=\"2\" placeholder=\"Короткий тезис к этому слову\"></textarea>\n        <small>Это увидит зал. Заметка ниже остаётся только у вас.</small>\n      </div>\n      <textarea id=\"notes\" aria-label=\"Заметка\"></textarea>\n      <div id=\"noteList\"></div>\n    </div>\n  </section>\n</main>\n<div id=\"sm\">\n  <section id=\"smL\" aria-label=\"Материалы изучения\">\n    <div class=\"phead\"><h2>Из изучения</h2></div>\n    <div class=\"pbody\"><div id=\"smText\" class=\"tool-mark\"><div class=\"smh\">Текст и пометки</div></div><div id=\"smMat\"></div></div>\n  </section>\n  <section id=\"smM\" aria-label=\"Текст проповеди\">\n    <div class=\"phead\"><h2>Текст проповеди</h2><span id=\"smCount\" class=\"snote\"></span><button id=\"smBuild\">Собрать из разбора</button></div>\n    <div class=\"pbody\" id=\"smBody\">\n      <div class=\"sf\"><label for=\"sTheme\">Название</label><input id=\"sTheme\" placeholder=\"Название проповеди. Первый слайд\"><span></span><label class=\"rdl\"><input type=\"checkbox\" id=\"sRead\"><span id=\"sReadT\">После названия показать полный текст отрывка для чтения</span></label></div>\n      <div id=\"smBlocks\"></div>\n      <button id=\"smAdd\" class=\"ghost\">+ Блок</button>\n      <div class=\"sf\" style=\"margin-top:22px\">\n        <label for=\"sMain\">Главная мысль</label><textarea id=\"sMain\" rows=\"2\" placeholder=\"Одно предложение, которое зал должен унести. Предпоследний слайд\"></textarea>\n        <label for=\"sSum\">Итог</label><textarea id=\"sSum\" rows=\"2\" placeholder=\"К чему зовёт текст. Последний слайд\"></textarea>\n      </div>\n    </div>\n  </section>\n  <section id=\"smR\" aria-label=\"Слайды\">\n    <div class=\"phead\"><h2>Слайды</h2></div>\n    <div class=\"pbody\" id=\"smSlides\"></div>\n  </section>\n</div>\n<footer id=\"wfoot\"><span class=\"brand\">VDMA</span><span class=\"wm\">Слово Господне пребывает вовек</span><span class=\"wr\">Ис. 40:8</span></footer>\n</div>\n\n<datalist id=\"rels\">\n  <option value=\"основание\"><option value=\"причина\"><option value=\"следствие\"><option value=\"цель\"><option value=\"результат\">\n  <option value=\"условие\"><option value=\"уступка\"><option value=\"средство\"><option value=\"образ действия\"><option value=\"время\">\n  <option value=\"пояснение\"><option value=\"противопоставление\"><option value=\"ряд\"><option value=\"вывод\"><option value=\"сравнение\">\n</datalist>\n\n<div id=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mTitle\"><div class=\"box\">\n  <h3 id=\"mTitle\"></h3><p id=\"mText\"></p><div id=\"mBody\"></div>\n  <div class=\"rowb\"><button id=\"mCopy\">Скопировать</button><button id=\"mClose\">Закрыть</button></div>\n</div></div>\n\n<div id=\"show\" aria-label=\"Показ на экране\">\n  <div id=\"shBody\"><div id=\"shIn\"></div></div>\n  <div id=\"shThesis\"></div>\n  <div id=\"shCount\"></div>\n</div>\n";
 (function(){
 "use strict";
 document.getElementById("app").innerHTML=__MARKUP__; if(window.rsThemeSync) rsThemeSync();
@@ -1518,6 +1525,27 @@ function bareRange(a,b){
 }
 function verseOf(i){ for(var k=i;k>=0;k--) if(isNum(T[k])) return T[k]; return ""; }
 function refOf(a,b,short){ var v1=verseOf(a), v2=verseOf(b); if(!v1) return ""; return v1===v2?(short?"ст. ":"стих ")+v1:(short?"ст. ":"стихи ")+v1+"–"+v2; }
+/* verses of a slide: «с ст. … по ст. …»; null = the whole passage */
+function vMarks(){ var o=[]; for(var i=0;i<T.length;i++) if(isNum(T[i])) o.push(i); return o; }
+function vrOf(s){
+  if(!s||(!s.vf&&!s.vt)) return null;
+  var m=vMarks(), a=0, b=T.length, j, ia=-1;
+  if(!m.length) return null;
+  for(j=0;j<m.length;j++) if(T[m[j]]===s.vf){ ia=j; break; }
+  if(s.vf&&ia<0) return null;
+  if(ia>=0) a=m[ia];
+  for(j=Math.max(ia,0);j<m.length;j++) if(T[m[j]]===s.vt){ b=j+1<m.length?m[j+1]:T.length; break; }
+  if(b<=a) b=T.length;
+  return a===0&&b===T.length?null:[a,b];
+}
+function vrLab(r){ if(!r) return ""; var v1=verseOf(r[0]), v2=verseOf(r[1]-1); return v1?(v1===v2?"ст. "+v1:"ст. "+v1+"–"+v2):""; }
+/* the reference over a reading of some verses: «1 Петра 1:3–9» becomes «1 Петра 1:6–7» */
+function vrTitle(r){
+  var t=S.title||"", v1, v2, m; if(!r||!t) return t;
+  v1=verseOf(r[0]); v2=verseOf(r[1]-1); if(!v1) return t;
+  if(/:/.test(v1)){ m=t.match(/^(.*?\S)\s+\d/); return (m?m[1]+" ":"")+v1+(v2!==v1?"–"+v2:""); }
+  m=t.match(/^(.*?\d+:)\d+/); return m?m[1]+v1+(v2!==v1?"–"+v2:""):t;
+}
 function setSel(a,b){
   while(a<=b&&isNum(T[a])) a++;
   while(b>=a&&isNum(T[b])) b--;
@@ -2020,7 +2048,7 @@ function renderTools(){
 
 /* ---------- sermon: the text is written in blocks, the slides follow the blocks ---------- */
 var curB=null, lastStudy="structure";
-var SL_N={none:"нет",thesis:"тезис по центру экрана",read:"чтение отрывка (весь текст)",word:"тезис к слову отрывка",phrase:"отрывок: открыть фразу",mark:"разметка: пометка на тексте",frame:"параллельное место, цитата",image:"картинка"};
+var SL_N={none:"нет",thesis:"тезис по центру экрана",read:"чтение отрывка",word:"тезис к слову отрывка",phrase:"отрывок: открыть фразу",mark:"разметка: пометка на тексте",frame:"параллельное место, цитата",image:"картинка"};
 var ST_AL={left:1,center:1,right:1,justify:1}, ST_VA={top:1,center:1,bottom:1};
 /* parts of the sermon: a block may open a part; the Кафедра groups its list of slides by them */
 var SEC_N={intro:"Вступление",text:"Текст",main:"Главная мысль",theo:"Что мы узнали о Боге",app:"Применение",end:"Заключение"};
@@ -2041,7 +2069,7 @@ function normBlock(b){
   var s=(b.sl&&typeof b.sl==="object")?b.sl:{}, t=SL_N[s.t]?s.t:"none";
   return {id:String(b.id),text:typeof b.text==="string"?b.text:"",sec:SEC_N[b.sec]?b.sec:"",
     sl:{t:t,ref:s.ref==null?"":String(s.ref),text:typeof s.text==="string"?s.text:"",cap:typeof s.cap==="string"?s.cap:"",lab:!!s.lab,grp:!!s.grp,
-      to:typeof s.to==="string"?s.to:"",lo:typeof s.lo==="string"?s.lo:null,k:kN(s.k),img:typeof s.img==="string"?s.img:"",cov:!!s.cov,st:stN(s.st)}};
+      to:typeof s.to==="string"?s.to:"",lo:typeof s.lo==="string"?s.lo:null,k:kN(s.k),img:typeof s.img==="string"?s.img:"",cov:!!s.cov,st:stN(s.st),vf:typeof s.vf==="string"?s.vf:"",vt:typeof s.vt==="string"?s.vt:""}};
 }
 function newBlock(text,sl){ return normBlock({id:uid(),text:text||"",sl:sl||{}}); }
 function blockById(id){ for(var i=0;i<S.blocks.length;i++) if(S.blocks[i].id===id) return S.blocks[i]; return null; }
@@ -2099,29 +2127,30 @@ function groupIds(ref){
   return [ref];
 }
 /* reading slides: the whole passage right after the title, split by verses so that the type stays large enough for the hall */
-var RD_MIN=5.6, readCache={k:"",pages:[]};
-function readHTML(a,b){
-  var out=[], w=[];
+var RD_MIN=5.6, readCache={n:0};
+function readHTML(a,b,vr){
+  var out=[], w=[], ttl=vr?vrTitle(vr):S.title;
   for(var i=a;i<b;i++){
     if(isNum(T[i])&&w.length){ out.push(w.join(" ")); w=[]; }
     w.push(isNum(T[i])?'<span class="sh-vn">'+esc(T[i])+'</span>':esc(T[i]));
   }
   if(w.length) out.push(w.join(" "));
   var r=S.st.read, css=(r.al?"text-align:"+r.al+";":"")+(r.lh?"line-height:"+r.lh*1.32+";":"")+(r.ff?"font-family:Arial,Helvetica,sans-serif;":"");
-  return (S.title?'<div class="rd-ref"'+(r.al?' style="text-align:'+r.al+'"':'')+'>'+esc(S.title)+'</div>':'')+'<div class="rd-tx"'+(css?' style="'+css+'"':'')+'>'+out.map(function(v){ return '<div class="rd-v">'+v+'</div>'; }).join("")+'</div>';
+  return (ttl?'<div class="rd-ref"'+(r.al?' style="text-align:'+r.al+'"':'')+'>'+esc(ttl)+'</div>':'')+'<div class="rd-tx"'+(css?' style="'+css+'"':'')+'>'+out.map(function(v){ return '<div class="rd-v">'+v+'</div>'; }).join("")+'</div>';
 }
-function readPages(){
+function readPages(vr){
   if(!T.length) return [];
+  var A=vr?vr[0]:0, B=vr?vr[1]:T.length;
   /* preparing on an upright phone: reading is cut as for a wide 16:9 screen, as the hall will see it */
-  var W=window.innerWidth, H=window.innerHeight, emu=H>W&&!(show.open&&!show.pv), VW=emu?Math.round(H*16/9):W, rmin=Math.min(12,Math.round(RD_MIN*fsK()*10)/10), k=VW+"x"+H+"|"+rmin+"|"+S.title+"|"+S.source+"|"+JSON.stringify(S.st.read)+"|"+S.look;
-  if(readCache.k===k) return readCache.pages;
-  var units=[], i, s=0, box=$("#shMeas"), inn, avail=H*.88, pages=[], a, end, bal, tot=0, cum=0, n, ok;
-  for(i=1;i<T.length;i++) if(isNum(T[i])){ units.push([s,i]); s=i; }
-  units.push([s,T.length]);
+  var W=window.innerWidth, H=window.innerHeight, emu=H>W&&!(show.open&&!show.pv), VW=emu?Math.round(H*16/9):W, rmin=Math.min(12,Math.round(RD_MIN*fsK()*10)/10), k=VW+"x"+H+"|"+rmin+"|"+S.title+"|"+S.source+"|"+JSON.stringify(S.st.read)+"|"+S.look+"|"+A+"-"+B;
+  if(readCache[k]) return readCache[k];
+  var units=[], i, s=A, box=$("#shMeas"), inn, avail=H*.88, pages=[], a, end, bal, tot=0, cum=0, n, ok;
+  for(i=A+1;i<B;i++) if(isNum(T[i])){ units.push([s,i]); s=i; }
+  units.push([s,B]);
   if(!box){ box=document.createElement("div"); box.id="shMeas"; box.appendChild(document.createElement("div")); document.body.appendChild(box); }
   inn=box.firstChild; inn.style.fontSize=rmin+"vh"; lookSet(box);
   box.style.width=emu?VW+"px":""; box.style.paddingLeft=box.style.paddingRight=emu?Math.round(VW*.06)+"px":"";
-  function fits(x,y){ inn.innerHTML=readHTML(x,y); return inn.scrollHeight<=avail+1&&inn.scrollWidth<=inn.clientWidth+1; }
+  function fits(x,y){ inn.innerHTML=readHTML(x,y,vr); return inn.scrollHeight<=avail+1&&inn.scrollWidth<=inn.clientWidth+1; }
   a=units[0][0]; end=units[0][1];
   for(i=1;i<units.length;i++){
     if(fits(a,units[i][1])) end=units[i][1];
@@ -2138,12 +2167,12 @@ function readPages(){
       var left=units.length-1-i, need=n-1-bal.length;
       if(need>0&&left>=need&&(left===need||cum+(units[i+1]?units[i+1][2]/2:0)>=tot*(bal.length+1)/n)){ bal.push([a,units[i][1]]); a=units[i+1][0]; }
     }
-    bal.push([a,T.length]);
+    bal.push([a,B]);
     ok=bal.length===n&&bal.every(function(p){ return fits(p[0],p[1]); });
     if(ok) pages=bal;
   }
   inn.innerHTML="";
-  readCache={k:k,pages:pages};
+  if(readCache.n>40) readCache={n:0}; readCache[k]=pages; readCache.n=(readCache.n||0)+1;
   return pages;
 }
 function thWarn(t){ var n=words(t); return n>10?n+" слов: на экране будет мелко, лучше 6–8":""; }
@@ -2251,13 +2280,14 @@ function slFields(b){
       }).join("")+'</div>';
   }
   if(s.t==="read")
-    h+='<div class="bref">Здесь на экран выйдет весь текст отрывка для чтения: столько слайдов, сколько нужно, чтобы шрифт был крупным. Галочка «после названия» тогда не нужна.</div>';
+    h+='<div class="bref">Здесь на экран выйдет текст для чтения — весь отрывок или выбранные стихи: столько слайдов, сколько нужно, чтобы шрифт был крупным.</div>';
   if(s.t==="image"){
     h+='<div class="bimgw">'+(s.img?'<img alt="" data-img="'+esc(s.img)+'" src="'+(IMG[s.img]||"")+'">':'<span class="bref">Картинка не выбрана</span>')+
       '<label class="filebtn">'+(s.img?'Заменить картинку':'Выбрать картинку')+'<input type="file" class="bimg" accept="image/*"></label>'+
       '<label><input type="checkbox" class="bcov"'+(s.cov?' checked':'')+'> на весь экран, без полей</label></div>'+
       '<textarea class="bst" rows="1" aria-label="Подпись под картинкой" placeholder="Подпись под картинкой. Можно оставить пустой">'+esc(s.text)+'</textarea><span class="warn">'+thWarn(s.text)+'</span>';
   }
+  if(/^(read|phrase|mark|word)$/.test(s.t)) h+=vrFields(s);
   if(s.t==="phrase"&&(s.to.trim()||s.lo!=null))
     h+='<div class="bref">Текст или подпись этого слайда изменены вручную; разбор не тронут.<button class="bovr" data-act="ovr">как в разборе</button></div>';
   if(s.t==="frame")
@@ -2265,15 +2295,23 @@ function slFields(b){
       '<textarea class="bst" rows="2" aria-label="Текст на экран" placeholder="Текст места. Писание — дословно по Синодальному переводу.">'+esc(s.text)+'</textarea><span class="warn">'+frWarn(s.text)+'</span>';
   return '<div class="bsl">'+h+'</div>';
 }
+/* which verses of the passage stand on the screen: all, or from one verse to another */
+function vrFields(s){
+  var m=vMarks(), r=vrOf(s), f=r?verseOf(r[0]):"", t=r?verseOf(r[1]-1):"";
+  if(m.length<2) return "";
+  function opts(cur,all){ return '<option value=""'+(cur?'':' selected')+'>'+all+'</option>'+m.map(function(i){ return '<option value="'+esc(T[i])+'"'+(T[i]===cur?' selected':'')+'>'+esc(T[i])+'</option>'; }).join(""); }
+  return '<div class="bvr">Стихи на экране: с <select class="bvf" aria-label="С какого стиха">'+opts(f,"начала")+'</select> по <select class="bvt" aria-label="По какой стих">'+opts(t,"конец")+'</select>'+
+    (r?' <button class="bvx" data-act="vrx" title="Снова весь отрывок">весь отрывок</button>':' <span class="dim">— весь отрывок</span>')+'</div>';
+}
 /* the slide of a block in a few words: shown on its chip and in the Кафедра list */
 function blockSlLabel(b){
   var s=b.sl, p, o, m, ids;
   if(s.t==="none") return "";
   if(s.t==="thesis") return "Тезис"+(s.text.trim()?": «"+clip(unfmt(s.text),50)+"»":"");
-  if(s.t==="read") return "Чтение отрывка";
+  if(s.t==="read"){ o=vrOf(s); return o?"Чтение · "+vrLab(o):"Чтение отрывка"; }
   if(s.t==="word"){ o=parseKey(s.ref); return "К слову «"+(o?clip(bareRange(o.a,o.b),30):"?")+"»"; }
   if(s.t==="phrase"){ p=byId(s.ref); if(!p) return "Фраза"; var rf=refOf(p.s,p.e-1,true); return (rf?rf+": ":"Фраза: ")+"«"+clip(bareRange(p.s,p.e-1),50)+"»"+(s.grp?" и подчинённые":""); }
-  if(s.t==="mark"){ ids=mkIds(s); m=ids.length?markById(ids[0]):null; return "Пометка"+(m?": «"+clip(bareRange(m.a,m.b),30)+"»":"")+(ids.length>1?" и ещё "+(ids.length-1):""); }
+  if(s.t==="mark"){ ids=mkIds(s); m=ids.length?markById(ids[0]):null; return (vrOf(s)?vrLab(vrOf(s))+" · ":"")+"Пометка"+(m?": «"+clip(bareRange(m.a,m.b),30)+"»":"")+(ids.length>1?" и ещё "+(ids.length-1):""); }
   if(s.t==="frame") return (s.cap.trim()?"Место: "+clip(unfmt(s.cap),40):"Цитата"+(s.text.trim()?": «"+clip(unfmt(s.text),40)+"»":""));
   if(s.t==="image") return "Картинка"+(s.text.trim()?": "+clip(unfmt(s.text),40):"");
   return SL_N[s.t]||"";
@@ -2308,11 +2346,11 @@ function slidePlain(s){
   if(s.t==="title") return "название";
   if(s.t==="main") return "главная мысль";
   if(s.t==="sum") return "итог";
-  if(s.t==="read") return "чтение отрывка";
+  if(s.t==="read") return "чтение"+(s.vr?" · "+vrLab(s.vr):" отрывка");
   if(s.t==="image") return "картинка"+(s.text.trim()?": "+clip(unfmt(s.text),80):"");
   if(s.t==="frame") return (s.big?"тезис: ":"место: ")+clip(unfmt((s.cap?s.cap+". ":"")+s.text),90);
   if(s.t==="phrase"){ p=byId(s.ref); return "отрывок: «"+clip(bareRange(p.s,p.e-1),60)+"»"+(s.grp?" и подчинённые":""); }
-  if(s.t==="mark") return "разметка: "+s.refs.map(function(id){ return mkPlain(markById(id)); }).join("; ");
+  if(s.t==="mark") return "разметка"+(s.vr?" ("+vrLab(s.vr)+")":"")+": "+s.refs.map(function(id){ return mkPlain(markById(id)); }).join("; ");
   o=parseKey(s.ref); return "слово «"+clip(bareRange(o.a,o.b),40)+"»"+(s.text.trim()?": "+clip(unfmt(s.text),90):"");
 }
 function renderSlides(){
@@ -2321,12 +2359,12 @@ function renderSlides(){
     var k,t,p,o,m;
     if(s.t==="title"){ k="Название"; t='<b>'+esc(S.theme.trim()||S.title||"(тема не заполнена)")+'</b>'+(S.theme.trim()&&tRef()?'<div class="dim">'+esc(tRef())+'</div>':''); }
     else if(s.t==="image"){ k="Картинка"+(s.cov?" · на весь экран":""); t=(s.img?'<img class="sth" alt="" data-img="'+esc(s.img)+'" src="'+(IMG[s.img]||"")+'">':'<span class="dim">(картинка не выбрана)</span>')+(s.text.trim()?esc(s.text):''); }
-    else if(s.t==="read"){ k="Чтение"+(s.pn>1?" "+(s.pi+1)+" из "+s.pn:""); t=esc(clip(T.slice(s.ra,s.rb).join(" "),120)); }
+    else if(s.t==="read"){ k="Чтение"+(s.vr?" · "+vrLab(s.vr):"")+(s.pn>1?" "+(s.pi+1)+" из "+s.pn:""); t=esc(clip(T.slice(s.ra,s.rb).join(" "),120)); }
     else if(s.t==="main"){ k="Главная мысль"; t=esc(unfmt(S.main)); }
     else if(s.t==="sum"){ k="Итог"; t=esc(unfmt(S.sum)); }
     else if(s.t==="frame"){ k=s.big?"Тезис":"Место"; t=(s.cap.trim()?'<b>'+esc(unfmt(s.cap))+'</b> ':'')+esc(unfmt(s.text)); }
-    else if(s.t==="phrase"){ p=byId(s.ref); var ov=phOv()[p.id]||{}, lb=ov.lo!=null?ov.lo:p.label; k="Отрывок"+(s.grp?" · с подчинёнными":""); t=(s.lab&&lb&&lb.trim()?'<b>'+esc(lb)+'</b> ':'')+esc(ov.to&&ov.to.trim()?ov.to:bareRange(p.s,p.e-1)); }
-    else if(s.t==="mark"){ k="Разметка"+(s.refs.length>1?" · "+s.refs.length+" пометки":""); t=s.refs.map(function(id){ m=markById(id); return '<span class="dim">'+MK_N[m.t]+':</span> '+markText(m)+(m.tx.trim()?' — '+esc(m.tx):''); }).join("; "); }
+    else if(s.t==="phrase"){ p=byId(s.ref); var ov=phOv()[p.id]||{}, lb=ov.lo!=null?ov.lo:p.label; k="Отрывок"+(s.vr?" · "+vrLab(s.vr):"")+(s.grp?" · с подчинёнными":""); t=(s.lab&&lb&&lb.trim()?'<b>'+esc(lb)+'</b> ':'')+esc(ov.to&&ov.to.trim()?ov.to:bareRange(p.s,p.e-1)); }
+    else if(s.t==="mark"){ k="Разметка"+(s.vr?" · "+vrLab(s.vr):"")+(s.refs.length>1?" · "+s.refs.length+" пометки":""); t=s.refs.map(function(id){ m=markById(id); return '<span class="dim">'+MK_N[m.t]+':</span> '+markText(m)+(m.tx.trim()?' — '+esc(m.tx):''); }).join("; "); }
     else{ o=parseKey(s.ref); k="К слову"; t='<b>'+esc(bareRange(o.a,o.b))+'</b>'+(s.text.trim()?' — '+esc(s.text):' <span class="dim">(слово загорится)</span>'); }
     var edd=slEdited(s);
     h+='<div class="sld'+(s.b&&s.b===curB?' cur':'')+'" data-i="'+i+'" data-k="'+s.t+'"'+(s.b?' data-b="'+s.b+'"':'')+' title="Открыть слайд крупно"><span class="k">'+i+' · '+k+'</span><div class="t">'+t+'</div>'+(edd?'<span class="ed">'+edd+'</span>':'')+
@@ -2340,7 +2378,7 @@ function renderSermon(){
   cleanBlocks();
   var kb=$("#btnKaf"); if(kb){ var nk=!S.blocks.length; kb.setAttribute("aria-disabled",String(nk)); kb.title=nk?"Станет доступна, когда в проповеди появится хотя бы один блок":"Ваш текст по блокам во время проповеди: крупно, со слайдом и таймером (K)"; }
   ["sTheme","sMain","sSum"].forEach(function(id,i){ var el=$("#"+id); if(document.activeElement!==el) el.value=[S.theme,S.main,S.sum][i]; });
-  var rb=S.blocks.filter(function(b){ return b.sl.t==="read"; })[0];
+  var rb=S.blocks.filter(function(b){ return b.sl.t==="read"&&!vrOf(b.sl); })[0];
   $("#shLook").value=S.look; lookSet($("#smSlides"));
   $("#sRead").checked=!!S.read&&!rb; $("#sRead").disabled=!!rb;
   $("#sReadT").textContent=rb?"Чтение отрывка стоит в блоке "+(S.blocks.indexOf(rb)+1)+", после названия его не будет":"После названия показать полный текст отрывка для чтения";
@@ -2434,6 +2472,12 @@ $("#smBlocks").addEventListener("change",function(e){
   }
   else if(el.classList.contains("bimg")){ var f=el.files&&el.files[0]; el.value=""; if(f) setBlockImage(b,f); return; }
   else if(el.classList.contains("bcov")) s.cov=el.checked;
+  else if(el.classList.contains("bvf")||el.classList.contains("bvt")){
+    var m=vMarks().map(function(x){ return T[x]; }), f=k.querySelector(".bvf").value, to=k.querySelector(".bvt").value;
+    /* one chosen end means: just that verse onward / up to it; a reversed pair is turned round */
+    if(f&&to&&m.indexOf(to)<m.indexOf(f)){ if(el.classList.contains("bvf")) to=f; else f=to; }
+    s.vf=f; s.vt=to; commit(); renderSermon(); return;
+  }
   else if(el.classList.contains("bph")){ s.ref=el.value; s.to=""; s.lo=null; }
   else if(el.classList.contains("bgrp")) s.grp=el.checked;
   else if(el.classList.contains("blab")) s.lab=el.checked;
@@ -2448,6 +2492,7 @@ $("#smBlocks").addEventListener("click",function(e){
   if(a==="sl"){ slOpen[id]=!slOpen[id]; var kb=bt.closest(".blk"); kb.classList.toggle("slo",!!slOpen[id]); bt.setAttribute("aria-expanded",String(!!slOpen[id])); var ca=bt.querySelector(".bcar"); if(ca) ca.textContent=slOpen[id]?"▴":"▾"; setCur(id); if(slOpen[id]){ growAll(); var f=kb.querySelector(".bt"); if(f&&S.blocks[i].sl.t==="none") f.focus(); } return; }
   if(a==="add"){ curB=id; insertBlock(newBlock()); return; }
   if(a==="ovr"){ S.blocks[i].sl.to=""; S.blocks[i].sl.lo=null; commit(); renderSermon(); say("Слайд снова как в разборе"); return; }
+  if(a==="vrx"){ S.blocks[i].sl.vf=S.blocks[i].sl.vt=""; commit(); renderSermon(); return; }
   if(a==="del"){ S.blocks.splice(i,1); if(curB===id) curB=null; commit(); renderSermon(); say("Блок удалён. Вернуть: «Отменить»."); return; }
   j=a==="up"?i-1:i+1; if(j<0||j>=S.blocks.length) return;
   t=S.blocks[i]; S.blocks[i]=S.blocks[j]; S.blocks[j]=t; curB=id; commit(); renderSermon(); focusBlock(id,'button[data-act="'+a+'"]');
@@ -2576,10 +2621,10 @@ function kfSlideText(b){
   }else if(s.t==="image"){
     if(s.text.trim()) h+=kfPara(s.text); else h+='<p class="kfe">Картинка без подписи.</p>';
   }else if(s.t==="read"){
-    w=[]; var ps=[];
-    for(i=0;i<T.length;i++){ if(isNum(T[i])&&w.length){ ps.push(w.join(" ")); w=[]; } w.push(isNum(T[i])?'<sup>'+esc(T[i])+'</sup>':esc(T[i])); }
+    w=[]; var ps=[], vr=vrOf(s), A=vr?vr[0]:0, B=vr?vr[1]:T.length;
+    for(i=A;i<B;i++){ if(isNum(T[i])&&w.length){ ps.push(w.join(" ")); w=[]; } w.push(isNum(T[i])?'<sup>'+esc(T[i])+'</sup>':esc(T[i])); }
     if(w.length) ps.push(w.join(" "));
-    h+=(S.title?'<p class="kfq">'+esc(S.title)+'</p>':'')+ps.map(function(x){ return '<p class="kfrd">'+x+'</p>'; }).join("");
+    h+=(S.title?'<p class="kfq">'+esc(vr?vrTitle(vr):S.title)+'</p>':'')+ps.map(function(x){ return '<p class="kfrd">'+x+'</p>'; }).join("");
   }else if(s.t==="phrase"){
     var ph=byId(s.ref);
     if(ph) h+='<p>'+(s.to.trim()?fmt(s.to):esc(bareRange(ph.s,ph.e-1)))+'</p>';
@@ -2770,7 +2815,7 @@ function dxRu(d){ return d.getDate()+" "+["января","февраля","ма�
 function dxHead(t){ var m=String(t||"").match(/^\s*\*\*([^*\n]{1,90})\*\*\s*(\n|$)/); return m?{h:m[1].trim(),rest:t.slice(m[0].length)}:{h:"",rest:t||""}; }
 function dxSlide(s,i){
   var o, p, tag="Слайд "+i, L=[];
-  if(s.t==="read"){ tag+=(s.pn>1?"–"+(i+s.pn-1):"")+" · чтение отрывка"; }
+  if(s.t==="read"){ tag+=(s.pn>1?"–"+(i+s.pn-1):"")+" · чтение"+(s.vr?" · "+vrLab(s.vr):" отрывка"); }
   else if(s.t==="word"){ o=parseKey(s.ref); tag+=" · к слову"; L.push({t:"«"+bareRange(o.a,o.b)+"»",scr:1}); if(s.text.trim()) L.push({t:s.text}); }
   else if(s.t==="frame"){ tag+=s.big?" · тезис":" · место Писания"; if(s.cap.trim()) L.push({t:s.cap,scr:!s.big}); if(s.text.trim()) L.push({t:s.text,scr:!s.big}); }
   else if(s.t==="image"){ tag+=" · картинка"; if(s.text.trim()) L.push({t:s.text}); }
@@ -3560,19 +3605,20 @@ document.addEventListener("paste",function(e){
 function buildSteps(pv){
   cleanBlocks();
   var st=[{t:"title",k:S.sk.title,st:S.st.title}], rp=readPages(), anyPh=S.blocks.some(function(b){ return b.sl.t==="phrase"; }), anyMk=S.blocks.some(function(b){ return b.sl.t==="mark"; });
-  var scene=(anyPh||!anyMk)?"struct":"marks", readAt=S.blocks.some(function(b){ return b.sl.t==="read"; });
+  var scene=(anyPh||!anyMk)?"struct":"marks", readAt=S.blocks.some(function(b){ return b.sl.t==="read"&&!vrOf(b.sl); });
   if(S.read&&!readAt) rp.forEach(function(p,i){ st.push({t:"read",ra:p[0],rb:p[1],pi:i,pn:rp.length}); });
   S.blocks.forEach(function(b){
     var s=b.sl, o;
     if(s.t==="none") return;
-    if(s.t==="read"){ rp.forEach(function(p,i){ st.push({t:"read",ra:p[0],rb:p[1],pi:i,pn:rp.length,b:b.id}); }); return; }
+    var vr=vrOf(s);
+    if(s.t==="read"){ var rq=vr?readPages(vr):rp; rq.forEach(function(p,i){ st.push({t:"read",ra:p[0],rb:p[1],pi:i,pn:rq.length,b:b.id,vr:vr}); }); return; }
     if(s.t==="thesis"){ if(!s.text.trim()&&!pv) return; o={t:"frame",cap:"",text:s.text,big:1,k:s.k,st:s.st}; }
     else if(s.t==="frame"){ if(!s.text.trim()&&!s.cap.trim()&&!pv) return; o={t:"frame",cap:s.cap,text:s.text,k:s.k,st:s.st}; }
     else if(s.t==="image"){ if(!s.img&&!s.text.trim()&&!pv) return; o={t:"image",img:s.img,text:s.text,cov:s.cov,k:s.k,st:s.st}; }
     else if(s.t==="phrase"){ scene="struct"; o={t:"phrase",ref:s.ref,lab:s.lab,grp:s.grp}; }
     else if(s.t==="mark"){ scene="marks"; o={t:"mark",refs:mkIds(s)}; }
     else o={t:"word",ref:s.ref,text:s.text};
-    o.scene=scene; o.b=b.id; st.push(o);
+    o.scene=scene; o.b=b.id; if(vr) o.vr=vr; st.push(o);
   });
   if(S.main.trim()) st.push({t:"main",k:S.sk.main,st:S.st.main});
   if(S.sum.trim()) st.push({t:"sum",k:S.sk.sum,st:S.st.sum});
@@ -3685,7 +3731,7 @@ function drawShow(){
   show.k=/^(title|frame|image|main|sum)$/.test(cur.t)?(cur.k||1):1;
   body.scrollTop=0; inn.style.fontSize=""; inn.style.textAlign=""; inn.style.fontFamily=""; body.style.justifyContent="";
   if(cur.t==="image"){ th.className=""; th.innerHTML=""; drawImage(cur); return; }
-  if(cur.t==="read"){ th.className=""; th.innerHTML=""; body.className=""; inn.innerHTML=readHTML(cur.ra,cur.rb); fit(13,3.6); return; }
+  if(cur.t==="read"){ th.className=""; th.innerHTML=""; body.className=""; inn.innerHTML=readHTML(cur.ra,cur.rb,cur.vr); fit(13,3.6); return; }
   if(cur.t==="title"||cur.t==="frame"||cur.t==="main"||cur.t==="sum"){
     th.className=""; th.innerHTML=""; body.className="center";
     if(cur.t==="title"){
@@ -3715,10 +3761,12 @@ function drawShow(){
     else if(s.t==="word") reveal(parseKey(s.ref));
   }
   if(cur.t==="phrase") ids(cur).forEach(function(id){ curPh[id]=1; }); else curW=parseKey(cur.ref);
+  var VA=cur.vr?cur.vr[0]:0, VB=cur.vr?cur.vr[1]:T.length;
   S.phrases.forEach(function(p){
+    if(p.e<=VA||p.s>=VB) return;
     var w=[], o=ov[p.id]||{}, lt=o.lo!=null?o.lo:p.label, lab=labAny[p.id]&&lt&&lt.trim();
     if(o.to&&o.to.trim()) w.push('<span class="sh-w">'+fmt(o.to.trim())+'</span>');
-    else for(var k=p.s;k<p.e;k++) w.push(isNum(T[k])?'<span class="sh-vn">'+esc(T[k])+'</span>':'<span class="sh-w'+wc(k)+'">'+esc(T[k])+'</span>');
+    else for(var k=Math.max(p.s,VA);k<Math.min(p.e,VB);k++) w.push(isNum(T[k])?'<span class="sh-vn">'+esc(T[k])+'</span>':'<span class="sh-w'+wc(k)+'">'+esc(T[k])+'</span>');
     h+='<div class="sh-row'+(vis[p.id]?'':' hid')+(curPh[p.id]?' cur':'')+'" data-id="'+p.id+'" style="--ind:'+Math.min(p.indent,8)+'">'+
        (lab?'<span class="sh-lab'+(labs[p.id]?'':' hid')+(curPh[p.id]?' cur':'')+'">'+esc(lt)+'</span>':'')+
        '<span class="sh-tx">'+w.join(" ")+'</span></div>';
@@ -3736,9 +3784,12 @@ function drawShow(){
 /* passage scene with marks: the whole text stays, marks are drawn step by step */
 function drawMarkShow(st,n,cur){
   var body=$("#shBody"), inn=$("#shIn"), on={}, list=[], curW=null, w=[], i, m, wc=wordCls(st,n,cur);
-  for(i=1;i<=n;i++) if(st[i].t==="mark") st[i].refs.forEach(function(id){ if(!on[id]){ on[id]=1; m=markById(id); if(m) list.push(m); } });
+  var VA=cur.vr?cur.vr[0]:0, VB=cur.vr?cur.vr[1]:T.length;
+  function inV(x){ return x&&x.a>=VA&&x.b<VB&&(x.t!=="a"||(x.c>=VA&&x.d<VB)); }
+  for(i=1;i<=n;i++) if(st[i].t==="mark") st[i].refs.forEach(function(id){ if(!on[id]){ on[id]=1; m=markById(id); if(inV(m)) list.push(m); } });
   if(cur.t==="word") curW=parseKey(cur.ref);
-  for(i=0;i<T.length;i++) w.push(isNum(T[i])?(i?'<br>':'')+'<span class="sh-vn">'+esc(T[i])+'</span>':'<span class="sh-w'+wc(i)+'" data-i="'+i+'">'+esc(T[i])+'</span>');
+  if(VA>0||VB<T.length) w.push('<span class="mk-ref">'+esc(vrTitle(cur.vr))+'</span><br>');
+  for(i=VA;i<VB;i++) w.push(isNum(T[i])?(i>VA?'<br>':'')+'<span class="sh-vn">'+esc(T[i])+'</span>':'<span class="sh-w'+wc(i)+'" data-i="'+i+'">'+esc(T[i])+'</span>');
   body.className=""; inn.innerHTML='<div class="mk-wrap"><div class="mk-tx'+(list.some(function(x){ return x.tx&&x.tx.trim(); })?' caps':'')+'">'+w.join(" ")+'</div><svg class="mk-svg" aria-hidden="true"></svg></div>';
   drawThesis(st,n,cur);
   var ok=fit(11.5,3.4), wrap=inn.querySelector(".mk-wrap"); if(show.fitTh) show.fitTh();
@@ -5224,7 +5275,7 @@ var HELP='<div class="help">'+
 '<p><b>Где что.</b> «⋯» у колонки текста — изменить текст и разрезы. ▾ у названия — отрывок: проработан, лист книги, сохранить. «Экспорт» в шапке — Word, файл для зала, схема, отрывок. «?» у колонки — показать или скрыть подсказки.</p>'+
 '<p><b>Картинки.</b> Слайд «картинка»: выберите файл (JPG или PNG) или в крупном виде вставьте из буфера Ctrl+V. Картинка уменьшается до размера экрана и хранится в облаке отдельно от отрывка; в «Файл для зала» она входит целиком. Можно добавить подпись и включить «на весь экран, без полей». Снимки iPhone в формате HEIC браузер не открывает: сохраните их как JPG. Берите картинки, которые вам можно показывать.</p>'+
 '<p><b>Несколько пометок сразу.</b> У слайда «разметка» пометки отмечаются галочками: все отмеченные появятся на экране одновременно, например подчёркивание слова и стрелка к нему.</p>'+
-'<p><b>Какие бывают слайды.</b> «Тезис по центру» — одна мысль на чёрном экране. «Отрывок: открыть фразу» — текст отрывка раскрывается фраза за фразой; с галочкой «вместе с подчинёнными» главная фраза открывается сразу со своими подчинёнными. «Тезис к слову» — слово загорается в отрывке, тезис встаёт столбиком справа; такой блок вставляется кнопкой → у заметки к слову. «Разметка» — весь текст стоит на экране, пометка рисуется поверх. «Параллельное место» — ссылка и текст.</p>'+
+'<p><b>Какие бывают слайды.</b> «Тезис по центру» — одна мысль на чёрном экране. «Отрывок: открыть фразу» — текст отрывка раскрывается фраза за фразой; с галочкой «вместе с подчинёнными» главная фраза открывается сразу со своими подчинёнными. «Тезис к слову» — слово загорается в отрывке, тезис встаёт столбиком справа; такой блок вставляется кнопкой → у заметки к слову. «Разметка» — весь текст стоит на экране, пометка рисуется поверх. «Параллельное место» — ссылка и текст. У чтения, фраз, разметки и тезиса к слову есть «Стихи на экране: с … по …» — тогда на экран выходят только эти стихи (например, 6–7), и пометки и фразы раскрываются на них.</p>'+
 '<p><b>Собрать из разбора.</b> Кнопка расставляет черновик: по блоку на каждую главную фразу, под ней блоки тех слов, у которых заполнено поле «На экран» (текстом блока становится ваша заметка к слову). Тезисов она не сочиняет. Нынешние блоки она заменяет, вернуть их можно кнопкой «Отменить».</p>'+
 '<p><b>Текст в Word.</b> Скачивает текст проповеди файлом .docx. Перед блоком со слайдом стоит мелкая строка с номером слайда, чтобы на кафедре было видно, когда листать.</p>'+
 '<p><b>Файл для зала (для оператора).</b> Кнопка «Файл для зала» скачивает файл только со слайдами: текста проповеди, заметок и разбора в нём нет. Оператор открывает его двойным кликом, ставит телевизор в режим «Расширить» (Win+P), нажимает «Открыть экран зала», перетаскивает новое окно на телевизор и нажимает в нём жёлтую плашку — окно развернётся на весь экран. На своём экране оператор видит текущий слайд, следующий и через один, а внизу ленту всех слайдов. Листает стрелками, пробелом или кликером; B — чёрный экран. Если телевизор только дублирует экран, есть кнопка «Показ на этом экране». После правок файл нужно скачать заново. Если браузер не открыл окно зала, разрешите всплывающие окна для этого файла.</p>'+
