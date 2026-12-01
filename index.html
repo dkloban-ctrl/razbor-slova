@@ -1101,9 +1101,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   #work > header{gap:2px}
 }
 /* конспекты */
-.lhead #lTalks{flex:none;min-height:30px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;font:500 13px var(--f-ui);color:var(--ink-2)}
-.lhead #lTalks:hover{background:var(--hov);color:var(--ink)}
-.lhead #lTalks.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.lhead #lSerm,.lhead #lTalks{flex:none;min-height:30px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;font:500 13px var(--f-ui);color:var(--ink-2)}
+.lhead #lSerm:hover,.lhead #lTalks:hover{background:var(--hov);color:var(--ink)}
+.lhead #lSerm.on,.lhead #lTalks.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
 .tkl-h{padding:0 4px 10px}
 .tkl-h button{width:100%}
 .tk-f{display:block;width:100%;margin:0 0 8px;padding:7px 10px;border:1px solid var(--line);border-radius:var(--r-3);background:var(--card);color:var(--ink);font:14px var(--f-ui)}
@@ -1154,7 +1154,22 @@ label.tkl{margin-bottom:14px}
 .tkst{flex:1;min-width:0;font:12px var(--f-ui);color:var(--ink-3)}
 .tkst.bad{color:var(--mark);font-weight:600}
 .tkb-i span{color:var(--ink-2);font-size:13px}
+.sm .smh{margin:6px 0 6px;font:600 clamp(24px,3.4vw,34px)/1.2 var(--f-text);color:var(--ink)}
+.sm .smmeta{margin:-4px 0 14px;font:500 14px var(--f-ui);color:var(--ink-2)}
+.sm .smmeta span{color:var(--ink-3);font-weight:400}
+.smact{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.smact .filebtn{display:inline-flex;align-items:center}
+.smfiles{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.smfile{display:flex;align-items:baseline;gap:10px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-2);background:var(--card)}
+.smfile b{font:600 14px var(--f-ui);min-width:96px}
+.smfile span{font:14px var(--f-ui);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis}
+.smfile:hover{background:var(--hov)}
+#bookList .smg{margin:12px 4px 4px}
+#bookList .sm-f{width:100%;margin:0 0 6px;min-height:34px;padding:4px 10px;border:1px solid var(--line-2);border-radius:var(--r-3);background:var(--card);color:var(--ink);font:14px var(--f-ui)}
+body.m-ro #btnStatus,body.m-ro #btnSheet{display:none!important}
+body.m-ro #cloudSt{color:var(--mark);font-weight:600}
 @media (max-width:760px){
+  .lhead #lSerm{order:1}
   .lhead #lTalks{order:1;margin-right:auto}
   .tkg{grid-template-columns:1fr 140px;gap:10px}
   .tkg .tkw{grid-column:1 / -1}
@@ -1399,7 +1414,7 @@ body.kf-on{overflow:hidden}
 </head>
 <body>
 <div id="app"></div>
-<script id="appjs">var __MARKUP__="<div id=\"lib\">\n  <header class=\"lhead\"><button id=\"lMenu\" type=\"button\" title=\"Меню\" aria-label=\"Меню библиотеки\">☰</button><button id=\"lHome\" type=\"button\" title=\"На главную\" aria-label=\"На главную\">⌂</button><div id=\"lCont\"></div><button id=\"lFind\" type=\"button\" title=\"Поиск по Библии (Ctrl+K)\">Поиск</button><button id=\"lTalks\" type=\"button\" title=\"Конспекты чужих проповедей\">Конспекты</button><div id=\"lProg\"></div><span id=\"libSt\" role=\"status\"></span><button id=\"btnTheme\" class=\"thm\" title=\"Ночной режим\">☾</button></header><div id=\"lBack\"></div><nav id=\"lDrawer\" aria-label=\"Меню библиотеки\"><div class=\"ldt\"><span class=\"brand\">VDMA</span><button type=\"button\" class=\"pclose\" id=\"lClose\" aria-label=\"Закрыть меню\">×</button></div><div class=\"lmotto\"><b>Слово Господне пребывает вовек</b><i>Verbum Domini Manet in Aeternum</i><i>Ис. 40:8; 1 Пет. 1:25</i></div><div class=\"lver\">версия 30.11 · 63</div><button id=\"btnSync\" class=\"stdonly\" data-s=\"off\">Синхронизация</button><button id=\"btnBackup\" class=\"cloudonly\">Скачать всю библиотеку</button><label class=\"filebtn cloudonly\" title=\"Файл, скачанный кнопкой «Скачать всю библиотеку»\">Загрузить библиотеку из файла<input id=\"impAll\" type=\"file\" accept=\".json,application/json\"></label><button id=\"btnHelp2\">Справка</button></nav>\n  <div id=\"libBody\"><aside id=\"bookList\" aria-label=\"Книги\"></aside><div id=\"bookPage\"></div></div>\n</div>\n<div id=\"work\">\n<header>\n  <button id=\"btnLib\" class=\"cloudonly\" title=\"На главную\">Главная</button>\n  <input id=\"title\" aria-label=\"Название отрывка\" placeholder=\"Отрывок, например: Римлянам 5:1–5\">\n  <span class=\"seg wideonly\" id=\"modeSeg\" role=\"group\" aria-label=\"Режим работы\"><button id=\"gStudy\" title=\"Изучение (1)\">Изучение</button><button id=\"gSermon\" title=\"Проповедь (2)\">Проповедь</button></span>\n  <button id=\"btnStatus\" class=\"cloudonly\"></button>\n  <button id=\"btnSheet\" class=\"cloudonly studyonly\">Лист книги</button>\n  <button id=\"btnUndo\" title=\"Отменить последнее действие (Ctrl+Z)\">Отменить</button>\n  <button id=\"btnSave\" class=\"wideonly studyonly\">Сохранить в файл</button>\n  <label class=\"filebtn localonly studyonly\">Открыть файл<input id=\"fileIn\" type=\"file\" accept=\".json,application/json\"></label>\n  <button id=\"btnPng\" class=\"wideonly studyonly\">Схема картинкой (PNG)</button>\n  <span class=\"fsz wideonly sermononly\" title=\"Размер шрифта на экране зала\">Шрифт <button id=\"fsDn\" aria-label=\"Шрифт на экране мельче\">−</button><b id=\"fsVal\">100%</b><button id=\"fsUp\" aria-label=\"Шрифт на экране крупнее\">+</button></span><span class=\"fsz wideonly sermononly\" title=\"Вид экрана зала\">Экран <select id=\"shLook\" aria-label=\"Вид экрана зала\"><option value=\"dark\">тёмный</option><option value=\"light\">светлый</option></select></span>\n  <button id=\"btnShow\" class=\"wideonly sermononly on\" title=\"Слайды на весь экран (P)\">▶ Показ</button>\n  <button id=\"btnKaf\" class=\"wideonly sermononly\" title=\"Ваш текст по блокам во время проповеди: крупно, со слайдом и таймером\">Кафедра</button>\n  <button id=\"btnDocx\" class=\"wideonly sermononly\">Текст в Word</button>\n  <button id=\"btnExport\" class=\"cloudonly wideonly sermononly\" title=\"Отдельный файл для показа в зале, работает без интернета\">Файл для зала</button>\n  <button id=\"btnHelp\" class=\"wideonly\">Справка</button>\n  <span id=\"cloudSt\" class=\"cloudonly\"></span>\n  <span id=\"status\" role=\"status\"></span>\n</header>\n<nav id=\"ptabs\"><button data-p=\"text\">Текст</button><button data-p=\"field\">Разбор</button><button data-p=\"notes\">Заметки</button></nav>\n\n<main id=\"main\">\n  <section id=\"left\" aria-label=\"Исходный текст\">\n    <div class=\"phead\">\n      <h2>Текст</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Что делает клик по слову\"><button id=\"tCut\">Резать</button><button id=\"tNote\">Заметки к словам</button></span>\n      <button id=\"btnEdit\" class=\"ghost\">Изменить текст</button>\n    </div>\n    <div class=\"phead\" id=\"srcTools\">\n      <button id=\"cutVerses\">Резать по стихам</button>\n      <button id=\"cutPunct\">По знакам препинания</button>\n      <button id=\"cutReset\" class=\"ghost\">Убрать все разрезы</button>\n    </div>\n    <div class=\"pbody\"><div id=\"srcWrap\"><div id=\"src\"></div><svg id=\"srcMarks\" aria-hidden=\"true\"></svg></div><div id=\"markList\"></div></div>\n    <div id=\"selBar\"></div>\n    <div id=\"srcEdit\">\n      <textarea id=\"srcText\" aria-label=\"Исходный текст\" placeholder=\"Вставьте сюда текст (Синодальный перевод). Номера стихов можно оставить: они станут маленькими цифрами.\"></textarea>\n      <div class=\"rowb\">\n        <button id=\"srcApply\" class=\"on\">Готово</button>\n        <button id=\"srcCancel\">Отмена</button>\n      </div>\n      <div style=\"color:var(--ink-2);font-size:12px\">Разрезы, заметки и текст проповеди сохранятся. Пропадёт только то, что привязано к удалённым словам. Если что-то пошло не так, есть кнопка «Отменить».</div>\n    </div>\n    <div class=\"hint\" id=\"srcHint\"></div>\n  </section>\n\n  <section id=\"mid\" aria-label=\"Рабочее поле\">\n    <div class=\"phead\">\n      <h2>Рабочее поле</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Режим\">\n        <button id=\"mStruct\">Структура</button>\n      </span>\n    </div>\n    <div class=\"pbody\" id=\"midBody\">\n      <div id=\"structure\"></div>\n    </div>\n    <div class=\"hint\" id=\"midHint\"></div>\n  </section>\n\n  <section id=\"right\" aria-label=\"Заметки\">\n    <div class=\"phead\"><h2>Заметки</h2></div>\n    <div class=\"pbody\" id=\"noteBody\">\n      <div id=\"noteHead\"></div>\n      <div id=\"scrWrap\">\n        <label for=\"scr\">На экран</label>\n        <textarea id=\"scr\" rows=\"2\" placeholder=\"Короткий тезис к этому слову\"></textarea>\n        <small>Это увидит зал. Заметка ниже остаётся только у вас.</small>\n      </div>\n      <textarea id=\"notes\" aria-label=\"Заметка\"></textarea>\n      <div id=\"noteList\"></div>\n    </div>\n  </section>\n</main>\n<div id=\"sm\">\n  <section id=\"smL\" aria-label=\"Материалы изучения\">\n    <div class=\"phead\"><h2>Из изучения</h2></div>\n    <div class=\"pbody\"><div id=\"smText\" class=\"tool-mark\"><div class=\"smh\">Текст и пометки</div></div><div id=\"smMat\"></div></div>\n  </section>\n  <section id=\"smM\" aria-label=\"Текст проповеди\">\n    <div class=\"phead\"><h2>Текст проповеди</h2><span id=\"smCount\" class=\"snote\"></span><button id=\"smBuild\">Собрать из разбора</button></div>\n    <div class=\"pbody\" id=\"smBody\">\n      <div class=\"sf\"><label for=\"sTheme\">Название</label><input id=\"sTheme\" placeholder=\"Название проповеди. Первый слайд\"><span></span><label class=\"rdl\"><input type=\"checkbox\" id=\"sRead\"><span id=\"sReadT\">После названия показать полный текст отрывка для чтения</span></label></div>\n      <div id=\"smBlocks\"></div>\n      <button id=\"smAdd\" class=\"ghost\">+ Блок</button>\n      <div class=\"sf\" style=\"margin-top:22px\">\n        <label for=\"sMain\">Главная мысль</label><textarea id=\"sMain\" rows=\"2\" placeholder=\"Одно предложение, которое зал должен унести. Предпоследний слайд\"></textarea>\n        <label for=\"sSum\">Итог</label><textarea id=\"sSum\" rows=\"2\" placeholder=\"К чему зовёт текст. Последний слайд\"></textarea>\n      </div>\n    </div>\n  </section>\n  <section id=\"smR\" aria-label=\"Слайды\">\n    <div class=\"phead\"><h2>Слайды</h2></div>\n    <div class=\"pbody\" id=\"smSlides\"></div>\n  </section>\n</div>\n<footer id=\"wfoot\"><span class=\"brand\">VDMA</span><span class=\"wm\">Слово Господне пребывает вовек</span><span class=\"wr\">Ис. 40:8</span></footer>\n</div>\n\n<datalist id=\"rels\">\n  <option value=\"основание\"><option value=\"причина\"><option value=\"следствие\"><option value=\"цель\"><option value=\"результат\">\n  <option value=\"условие\"><option value=\"уступка\"><option value=\"средство\"><option value=\"образ действия\"><option value=\"время\">\n  <option value=\"пояснение\"><option value=\"противопоставление\"><option value=\"ряд\"><option value=\"вывод\"><option value=\"сравнение\">\n</datalist>\n\n<div id=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mTitle\"><div class=\"box\">\n  <h3 id=\"mTitle\"></h3><p id=\"mText\"></p><div id=\"mBody\"></div>\n  <div class=\"rowb\"><button id=\"mCopy\">Скопировать</button><button id=\"mClose\">Закрыть</button></div>\n</div></div>\n\n<div id=\"show\" aria-label=\"Показ на экране\">\n  <div id=\"shBody\"><div id=\"shIn\"></div></div>\n  <div id=\"shThesis\"></div>\n  <div id=\"shCount\"></div>\n</div>\n";
+<script id="appjs">var __MARKUP__="<div id=\"lib\">\n  <header class=\"lhead\"><button id=\"lMenu\" type=\"button\" title=\"Меню\" aria-label=\"Меню библиотеки\">☰</button><button id=\"lHome\" type=\"button\" title=\"На главную\" aria-label=\"На главную\">⌂</button><div id=\"lCont\"></div><button id=\"lFind\" type=\"button\" title=\"Поиск по Библии (Ctrl+K)\">Поиск</button><button id=\"lSerm\" type=\"button\" title=\"Готовые проповеди: Кафедра, слайды, файлы\">Мои проповеди</button><button id=\"lTalks\" type=\"button\" title=\"Конспекты чужих проповедей\">Конспекты</button><div id=\"lProg\"></div><span id=\"libSt\" role=\"status\"></span><button id=\"btnTheme\" class=\"thm\" title=\"Ночной режим\">☾</button></header><div id=\"lBack\"></div><nav id=\"lDrawer\" aria-label=\"Меню библиотеки\"><div class=\"ldt\"><span class=\"brand\">VDMA</span><button type=\"button\" class=\"pclose\" id=\"lClose\" aria-label=\"Закрыть меню\">×</button></div><div class=\"lmotto\"><b>Слово Господне пребывает вовек</b><i>Verbum Domini Manet in Aeternum</i><i>Ис. 40:8; 1 Пет. 1:25</i></div><div class=\"lver\">версия 01.12 · 64</div><button id=\"btnSync\" class=\"stdonly\" data-s=\"off\">Синхронизация</button><button id=\"btnBackup\" class=\"cloudonly\">Скачать всю библиотеку</button><label class=\"filebtn cloudonly\" title=\"Файл, скачанный кнопкой «Скачать всю библиотеку»\">Загрузить библиотеку из файла<input id=\"impAll\" type=\"file\" accept=\".json,application/json\"></label><button id=\"btnHelp2\">Справка</button></nav>\n  <div id=\"libBody\"><aside id=\"bookList\" aria-label=\"Книги\"></aside><div id=\"bookPage\"></div></div>\n</div>\n<div id=\"work\">\n<header>\n  <button id=\"btnLib\" class=\"cloudonly\" title=\"На главную\">Главная</button>\n  <input id=\"title\" aria-label=\"Название отрывка\" placeholder=\"Отрывок, например: Римлянам 5:1–5\">\n  <span class=\"seg wideonly\" id=\"modeSeg\" role=\"group\" aria-label=\"Режим работы\"><button id=\"gStudy\" title=\"Изучение (1)\">Изучение</button><button id=\"gSermon\" title=\"Проповедь (2)\">Проповедь</button></span>\n  <button id=\"btnStatus\" class=\"cloudonly\"></button>\n  <button id=\"btnSheet\" class=\"cloudonly studyonly\">Лист книги</button>\n  <button id=\"btnUndo\" title=\"Отменить последнее действие (Ctrl+Z)\">Отменить</button>\n  <button id=\"btnSave\" class=\"wideonly studyonly\">Сохранить в файл</button>\n  <label class=\"filebtn localonly studyonly\">Открыть файл<input id=\"fileIn\" type=\"file\" accept=\".json,application/json\"></label>\n  <button id=\"btnPng\" class=\"wideonly studyonly\">Схема картинкой (PNG)</button>\n  <span class=\"fsz wideonly sermononly\" title=\"Размер шрифта на экране зала\">Шрифт <button id=\"fsDn\" aria-label=\"Шрифт на экране мельче\">−</button><b id=\"fsVal\">100%</b><button id=\"fsUp\" aria-label=\"Шрифт на экране крупнее\">+</button></span><span class=\"fsz wideonly sermononly\" title=\"Вид экрана зала\">Экран <select id=\"shLook\" aria-label=\"Вид экрана зала\"><option value=\"dark\">тёмный</option><option value=\"light\">светлый</option></select></span>\n  <button id=\"btnShow\" class=\"wideonly sermononly on\" title=\"Слайды на весь экран (P)\">▶ Показ</button>\n  <button id=\"btnKaf\" class=\"wideonly sermononly\" title=\"Ваш текст по блокам во время проповеди: крупно, со слайдом и таймером\">Кафедра</button>\n  <button id=\"btnDocx\" class=\"wideonly sermononly\">Текст в Word</button>\n  <button id=\"btnExport\" class=\"cloudonly wideonly sermononly\" title=\"Отдельный файл для показа в зале, работает без интернета\">Файл для зала</button>\n  <button id=\"btnHelp\" class=\"wideonly\">Справка</button>\n  <span id=\"cloudSt\" class=\"cloudonly\"></span>\n  <span id=\"status\" role=\"status\"></span>\n</header>\n<nav id=\"ptabs\"><button data-p=\"text\">Текст</button><button data-p=\"field\">Разбор</button><button data-p=\"notes\">Заметки</button></nav>\n\n<main id=\"main\">\n  <section id=\"left\" aria-label=\"Исходный текст\">\n    <div class=\"phead\">\n      <h2>Текст</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Что делает клик по слову\"><button id=\"tCut\">Резать</button><button id=\"tNote\">Заметки к словам</button></span>\n      <button id=\"btnEdit\" class=\"ghost\">Изменить текст</button>\n    </div>\n    <div class=\"phead\" id=\"srcTools\">\n      <button id=\"cutVerses\">Резать по стихам</button>\n      <button id=\"cutPunct\">По знакам препинания</button>\n      <button id=\"cutReset\" class=\"ghost\">Убрать все разрезы</button>\n    </div>\n    <div class=\"pbody\"><div id=\"srcWrap\"><div id=\"src\"></div><svg id=\"srcMarks\" aria-hidden=\"true\"></svg></div><div id=\"markList\"></div></div>\n    <div id=\"selBar\"></div>\n    <div id=\"srcEdit\">\n      <textarea id=\"srcText\" aria-label=\"Исходный текст\" placeholder=\"Вставьте сюда текст (Синодальный перевод). Номера стихов можно оставить: они станут маленькими цифрами.\"></textarea>\n      <div class=\"rowb\">\n        <button id=\"srcApply\" class=\"on\">Готово</button>\n        <button id=\"srcCancel\">Отмена</button>\n      </div>\n      <div style=\"color:var(--ink-2);font-size:12px\">Разрезы, заметки и текст проповеди сохранятся. Пропадёт только то, что привязано к удалённым словам. Если что-то пошло не так, есть кнопка «Отменить».</div>\n    </div>\n    <div class=\"hint\" id=\"srcHint\"></div>\n  </section>\n\n  <section id=\"mid\" aria-label=\"Рабочее поле\">\n    <div class=\"phead\">\n      <h2>Рабочее поле</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Режим\">\n        <button id=\"mStruct\">Структура</button>\n      </span>\n    </div>\n    <div class=\"pbody\" id=\"midBody\">\n      <div id=\"structure\"></div>\n    </div>\n    <div class=\"hint\" id=\"midHint\"></div>\n  </section>\n\n  <section id=\"right\" aria-label=\"Заметки\">\n    <div class=\"phead\"><h2>Заметки</h2></div>\n    <div class=\"pbody\" id=\"noteBody\">\n      <div id=\"noteHead\"></div>\n      <div id=\"scrWrap\">\n        <label for=\"scr\">На экран</label>\n        <textarea id=\"scr\" rows=\"2\" placeholder=\"Короткий тезис к этому слову\"></textarea>\n        <small>Это увидит зал. Заметка ниже остаётся только у вас.</small>\n      </div>\n      <textarea id=\"notes\" aria-label=\"Заметка\"></textarea>\n      <div id=\"noteList\"></div>\n    </div>\n  </section>\n</main>\n<div id=\"sm\">\n  <section id=\"smL\" aria-label=\"Материалы изучения\">\n    <div class=\"phead\"><h2>Из изучения</h2></div>\n    <div class=\"pbody\"><div id=\"smText\" class=\"tool-mark\"><div class=\"smh\">Текст и пометки</div></div><div id=\"smMat\"></div></div>\n  </section>\n  <section id=\"smM\" aria-label=\"Текст проповеди\">\n    <div class=\"phead\"><h2>Текст проповеди</h2><span id=\"smCount\" class=\"snote\"></span><button id=\"smBuild\">Собрать из разбора</button></div>\n    <div class=\"pbody\" id=\"smBody\">\n      <div class=\"sf\"><label for=\"sTheme\">Название</label><input id=\"sTheme\" placeholder=\"Название проповеди. Первый слайд\"><span></span><label class=\"rdl\"><input type=\"checkbox\" id=\"sRead\"><span id=\"sReadT\">После названия показать полный текст отрывка для чтения</span></label></div>\n      <div id=\"smBlocks\"></div>\n      <button id=\"smAdd\" class=\"ghost\">+ Блок</button>\n      <div class=\"sf\" style=\"margin-top:22px\">\n        <label for=\"sMain\">Главная мысль</label><textarea id=\"sMain\" rows=\"2\" placeholder=\"Одно предложение, которое зал должен унести. Предпоследний слайд\"></textarea>\n        <label for=\"sSum\">Итог</label><textarea id=\"sSum\" rows=\"2\" placeholder=\"К чему зовёт текст. Последний слайд\"></textarea>\n      </div>\n    </div>\n  </section>\n  <section id=\"smR\" aria-label=\"Слайды\">\n    <div class=\"phead\"><h2>Слайды</h2></div>\n    <div class=\"pbody\" id=\"smSlides\"></div>\n  </section>\n</div>\n<footer id=\"wfoot\"><span class=\"brand\">VDMA</span><span class=\"wm\">Слово Господне пребывает вовек</span><span class=\"wr\">Ис. 40:8</span></footer>\n</div>\n\n<datalist id=\"rels\">\n  <option value=\"основание\"><option value=\"причина\"><option value=\"следствие\"><option value=\"цель\"><option value=\"результат\">\n  <option value=\"условие\"><option value=\"уступка\"><option value=\"средство\"><option value=\"образ действия\"><option value=\"время\">\n  <option value=\"пояснение\"><option value=\"противопоставление\"><option value=\"ряд\"><option value=\"вывод\"><option value=\"сравнение\">\n</datalist>\n\n<div id=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mTitle\"><div class=\"box\">\n  <h3 id=\"mTitle\"></h3><p id=\"mText\"></p><div id=\"mBody\"></div>\n  <div class=\"rowb\"><button id=\"mCopy\">Скопировать</button><button id=\"mClose\">Закрыть</button></div>\n</div></div>\n\n<div id=\"show\" aria-label=\"Показ на экране\">\n  <div id=\"shBody\"><div id=\"shIn\"></div></div>\n  <div id=\"shThesis\"></div>\n  <div id=\"shCount\"></div>\n</div>\n";
 (function(){
 "use strict";
 document.getElementById("app").innerHTML=__MARKUP__; if(window.rsThemeSync) rsThemeSync();
@@ -3274,8 +3289,10 @@ function visibleBtn(id){ var b=$("#"+id); return !!(b&&b.textContent.trim()&&!b.
   $("#title").parentNode.insertBefore(tm,$("#title").nextSibling);
   tm.addEventListener("click",function(){
     var st=$("#btnStatus"), items=[];
-    if(st&&st.textContent.trim()&&MODE==="cloud") items.push({t:st.textContent.trim(),fn:function(){ st.click(); }});
-    if($("#btnSheet")&&MODE==="cloud") items.push({t:"Лист книги",s:"Все отрывки книги на одном листе",fn:function(){ clickId("btnSheet"); }});
+    var ro=!!(C.cur&&C.cur.ro);
+    if(st&&st.textContent.trim()&&MODE==="cloud"&&!ro) items.push({t:st.textContent.trim(),fn:function(){ st.click(); }});
+    if(MODE==="cloud"&&C.cur&&!ro) items.push({t:"Проповедь готова",s:"Сохранить копию в «Мои проповеди»",fn:function(){ smReady(); }});
+    if($("#btnSheet")&&MODE==="cloud"&&!ro) items.push({t:"Лист книги",s:"Все отрывки книги на одном листе",fn:function(){ clickId("btnSheet"); }});
     if(em()!=="sermon") items.push({t:"Изменить текст отрывка",fn:function(){ clickId("btnEdit"); }});
     items.push({t:"Сохранить отрывок в файл",s:"Файл .json: копия одного отрывка",fn:function(){ clickId("btnSave"); }});
     popMenu(tm,items);
@@ -4188,9 +4205,10 @@ function cloudSt(msg,bad){
   else if(/^Сохранено/.test(msg)) w.classList.remove("on");
 }
 function libSt(msg,bad){ var el=$("#libSt"); el.textContent=msg; el.classList.toggle("bad",!!bad); }
-function draftSave(sent){ if(!C.cur) return; try{ localStorage.setItem("osb-d-"+C.cur.id,JSON.stringify({S:lastSnap,at:Date.now(),sent:!!sent})); }catch(e){} }
+function draftSave(sent){ if(!C.cur||C.cur.ro) return; try{ localStorage.setItem("osb-d-"+C.cur.id,JSON.stringify({S:lastSnap,at:Date.now(),sent:!!sent})); }catch(e){} }
 function schedule(){
   if(!C.cur) return;
+  if(C.cur.ro){ cloudSt("Готовая проповедь · правки не сохраняются"); return; }
   C.dirty=true; draftSave(false); cloudSt("Есть несохранённые изменения");
   clearTimeout(C.timer); C.timer=setTimeout(push,1200);
 }
@@ -4199,7 +4217,7 @@ function curMeta(at){
   return clone(m);
 }
 async function push(){
-  if(!C.cur||!C.dirty) return;
+  if(!C.cur||!C.dirty||C.cur.ro) return;
   if(C.busy){ C.again=true; return; }
   C.busy=true; C.dirty=false; clearTimeout(C.timer);
   var cur=C.cur, at=Date.now();
@@ -4219,6 +4237,7 @@ async function push(){
 }
 async function flush(){ clearTimeout(C.timer); if(C.dirty) await push(); }
 function enterWork(id,meta,state,at){
+  document.body.classList.remove("m-ro");
   S=state; T=tok(S.source); cleanScript();
   C.cur={id:id,meta:clone(meta),at:at||0}; C.dirty=false;
   undo=[]; lastSnap=JSON.stringify(S); $("#btnUndo").disabled=true;
@@ -4241,12 +4260,13 @@ async function openPassage(id){
 }
 async function leaveWork(){
   if(MODE!=="cloud") return;
+  if(C.cur&&C.cur.ro){ var sid=C.cur.ro; C.cur=null; C.dirty=false; document.body.classList.remove("m-ro"); setView("lib"); tkFlush(); L.view="serm"; L.book=null; TK.cur=null; SM.cur=C.SM[sid]?sid:null; renderLib(); renderSermPage(true); return; }
   cloudSt("Сохраняю…"); await flush();
   if(C.dirty){ say("Нет связи: изменения остались черновиком на этом устройстве"); }
   C.cur=null; setView("lib"); goHome();
 }
 document.addEventListener("visibilitychange",async function(){
-  if(MODE!=="cloud"||!C.cur) return;
+  if(MODE!=="cloud"||!C.cur||C.cur.ro) return;
   if(document.hidden){ flush(); return; }
   if(C.dirty||C.busy) return;
   var cur=C.cur;
@@ -4346,9 +4366,10 @@ function renderBookList(){
     all.map(function(x){ return '<button class="lc-i" data-open="'+x.id+'" data-q="'+esc((x.m.title||"")+" "+(x.m.theme||"")).toLowerCase()+'"><b>'+esc(x.m.title||"Без названия")+'</b>'+chip(x.m.status)+'</button>'; }).join("")+'</div>':'';
   lc.classList.toggle("open",op&&!!all.length);
   if(q){ fv=lc.querySelector(".lc-f"); if(fv){ fv.value=q; lcFilter(q); } }
-  $("#lTalks").classList.toggle("on",L.view==="talks");
+  $("#lTalks").classList.toggle("on",L.view==="talks"); $("#lSerm").classList.toggle("on",L.view==="serm");
   bkHint();
   if(L.view==="talks"){ renderTalkList(); return; }
+  if(L.view==="serm"){ renderSermList(); return; }
   [["nt","Новый Завет"],["ot","Ветхий Завет"],["nc","Неканонические книги"]].forEach(function(g){
     h+='<h3>'+g[1]+'</h3>'+(g[0]==="nc"?'<div class="snote" style="padding:0 4px 6px">Для чтения и общего знакомства. В канон Писания не входят.</div>':'')+'<div class="blist">';
     BOOKS.forEach(function(b){
@@ -4403,6 +4424,7 @@ function refStr(a,b){ return a.c+":"+a.v+((a.c===b.c&&a.v===b.v)?"":"–"+(a.c==
 function cmpV(x,y){ return x.c-y.c||x.v-y.v; }
 function renderBookPage(){
   if(L.view==="talks"){ renderTalkPage(); return; }
+  if(L.view==="serm"){ renderSermPage(); return; }
   var el=$("#bookPage"), bk=L.book&&bookById(L.book);
   $("#lib").classList.toggle("show-book",!!bk);
   if(!bk){ el.innerHTML='<div class="title1517"><span class="sun">'+SUN+'</span><h1>VDMA</h1><div class="tm">Слово Господне пребывает вовек</div><div class="tl">Verbum Domini Manet in Aeternum</div><div class="tl tr">Ис. 40:8; 1 Пет. 1:25</div><div class="rule"></div><p>В 1517 году в Праге доктор Франциск Скорина из Полоцка напечатал Псалтирь — «людем посполитым к доброму научению».</p><p>Писание вышло к простому народу на понятном языке.</p><div class="rule"></div><div class="tip">Выберите книгу слева. Цифры у книги: сколько отрывков проработано и сколько всего начато.</div></div>'; return; }
@@ -4425,6 +4447,8 @@ function renderBookPage(){
   }).join(""):'<div class="snote">В этой книге отрывков пока нет.</div>';
   var tks=tkAll().filter(function(d){ return d.ref&&d.ref.b===bk.id; });
   if(tks.length) h+='<h3>Конспекты проповедей</h3>'+tks.map(function(d){ return '<button class="pitem tkb-i" data-tk-open="'+d.id+'"><b>'+esc(tkRef(d.ref))+'</b> <span>'+esc([d.who,d.church,tkDate(d.date),d.theme&&clip(d.theme,60)].filter(Boolean).join(" · "))+'</span></button>'; }).join("");
+  var sms=smAll().filter(function(d){ return d.ref&&d.ref.b===bk.id; });
+  if(sms.length) h+='<h3>Мои проповеди</h3>'+sms.map(function(d){ return '<button class="pitem tkb-i" data-sm-go="'+d.id+'"><b>'+esc(d.title||"Без названия")+'</b> <span>'+esc([smRefT(d.ref),tkDate(d.date),d.place].filter(Boolean).join(" · "))+'</span></button>'; }).join("");
   h+='<div class="rowb" style="margin-top:14px"><button class="on" data-tab="read">+ Новый отрывок</button><label class="filebtn">Перенести из файла .json<input id="impIn" type="file" accept=".json,application/json"></label></div>';
   el.innerHTML=h;
 }
@@ -4552,6 +4576,8 @@ async function restoreBackup(raw){
     for(id in K){ if(!C.BK[id]||(C.BK[id].at||0)<(K[id].at||0)){ await C.db.doc("books/"+id).set(K[id]); C.BK[id]=K[id]; } }
     var TT=raw.talks||{};
     for(id in TT){ if(!C.TK[id]||(C.TK[id].at||0)<(TT[id].at||0)){ await C.db.doc("talks/"+id).set(TT[id]); C.TK[id]=TT[id]; add++; } }
+    var SS=raw.sermons||{};
+    for(id in SS){ if(!C.SM[id]||(C.SM[id].at||0)<(SS[id].at||0)){ await C.db.doc("sermons/"+id).set(SS[id]); C.SM[id]=SS[id]; add++; } }
     var IM=raw.imgs||{};
     for(id in IM){ if(IM[id]&&typeof IM[id].d==="string"){ cur=await C.db.doc("imgs/"+id).get(); if(!cur.exists) await C.db.doc("imgs/"+id).set(IM[id]); IMG[id]=IM[id].d; } }
   }catch(e){ libSt("Перенос прервался: хранилище не приняло запись","bad"); return; }
@@ -4563,7 +4589,7 @@ async function restoreBackup(raw){
    Each document is a file data/<collection>/<id>.json. The device remembers, per file, the git blob of the last agreed version (base).
    local == remote: nothing to do; only remote moved: take it; only local moved: send it; both moved: the later one (field at) wins,
    the other is kept in data/conflicts/. A file missing on one side counts as deleted there if it had a base, as new otherwise. */
-var SYNC_COLS=["passages","bodies","books","talks","imgs"], SYNC_KEY="rs-sync", SYNC_BASE="rs-sync-base";
+var SYNC_COLS=["passages","bodies","books","talks","sermons","imgs"], SYNC_KEY="rs-sync", SYNC_BASE="rs-sync-base";
 var SY={cfg:null, base:{}, busy:false, again:false, timer:null, last:0, st:"", bad:false, exp:null};
 function syLoad(){
   try{ SY.cfg=JSON.parse(localStorage.getItem(SYNC_KEY)||"null"); }catch(e){ SY.cfg=null; }
@@ -4609,8 +4635,8 @@ function syErrText(e){
   return "ошибка GitHub ("+e.code+")";
 }
 /* writes that come from the other device: straight into this browser's storage, without starting a new sync */
-async function syLocalSet(coll,id,doc){ await C.db.doc(coll+"/"+id).set(doc,{sync:true}); if(coll==="passages") C.P[id]=doc; if(coll==="books") C.BK[id]=doc; if(coll==="talks") C.TK[id]=doc; }
-async function syLocalDel(coll,id){ await C.db.doc(coll+"/"+id).delete({sync:true}); if(coll==="passages") delete C.P[id]; if(coll==="talks") delete C.TK[id]; }
+async function syLocalSet(coll,id,doc){ await C.db.doc(coll+"/"+id).set(doc,{sync:true}); if(coll==="passages") C.P[id]=doc; if(coll==="books") C.BK[id]=doc; if(coll==="talks") C.TK[id]=doc; if(coll==="sermons"){ C.SM[id]=doc; if(view==="lib"&&L.view==="serm"){ renderSermList(); renderSermPage(); } } }
+async function syLocalDel(coll,id){ await C.db.doc(coll+"/"+id).delete({sync:true}); if(coll==="passages") delete C.P[id]; if(coll==="talks") delete C.TK[id]; if(coll==="sermons"){ delete C.SM[id]; if(SM.cur===id) SM.cur=null; } }
 function syTitle(id){ return (C.P[id]&&C.P[id].title)||"отрывок"; }
 async function syncNow(){
   if(!SY.cfg||!C.db) return;
@@ -4625,7 +4651,7 @@ async function syncNow(){
     var tr=await syApi("GET","/git/trees/"+encodeURIComponent(br)+"?recursive=1");
     if(tr.truncated) throw Object.assign(new Error("tree"),{code:"tree"});
     var remote={};
-    (tr.tree||[]).forEach(function(t){ var m=/^data\/(passages|bodies|books|talks|imgs)\/([^\/]+)\.json$/.exec(t.path); if(t.type==="blob"&&m) remote[t.path]={sha:t.sha,c:m[1],id:m[2]}; });
+    (tr.tree||[]).forEach(function(t){ var m=/^data\/(passages|bodies|books|talks|sermons|imgs)\/([^\/]+)\.json$/.exec(t.path); if(t.type==="blob"&&m) remote[t.path]={sha:t.sha,c:m[1],id:m[2]}; });
     var local={}, all=C.db.dump();
     for(var ci=0;ci<SYNC_COLS.length;ci++){
       var cn=SYNC_COLS[ci], docs=all[cn]||{};
@@ -4929,11 +4955,177 @@ $("#bookPage").addEventListener("keydown",function(e){
   if(e.key==="Tab"){ e.preventDefault(); if(e.shiftKey) ps[i].lv=0; else if(i>0) ps[i].lv=1; TK.focus={pid:ps[i].id,at:t.selectionStart}; tkSave(); renderTalkPage(true); }
 });
 $("#bookList").addEventListener("input",function(e){ if(e.target.classList.contains("tk-f")){ TK.q=e.target.value; tkFilter(); } });
-function setLibView(v){ tkFlush(); L.view=v; if(v!=="talks"){ TK.cur=null; TK.doc=null; TK.pick=null; } $("#lCont").classList.remove("open"); renderLib(); if(v==="talks") renderTalkPage(true); }
+/* ---------- мои проповеди: готовые проповеди отдельной коллекцией sermons (снимок отрывка на день сохранения + файлы на GitHub) ---------- */
+var SM={cur:null,q:"",tm:null,saved:0};
+C.SM={};
+function smAll(){
+  var ord={}; BOOKS.forEach(function(b,i){ ord[b.id]=i; });
+  return Object.keys(C.SM).map(function(id){ return C.SM[id]; }).sort(function(x,y){
+    var a=x.ref||{}, b=y.ref||{};
+    return ((ord[a.b]==null?999:ord[a.b])-(ord[b.b]==null?999:ord[b.b]))||((a.c1||0)-(b.c1||0))||((a.v1||0)-(b.v1||0))||(y.date||"").localeCompare(x.date||"")||(y.created||0)-(x.created||0);
+  });
+}
+function smRefT(r){
+  if(!r||!r.b) return ""; var bk=bookById(r.b), n=bk?bk.s:"?";
+  if(!r.v1) return n+" "+r.c1;
+  return n+" "+r.c1+":"+r.v1+(r.c2&&r.c2!==r.c1?"–"+r.c2+":"+r.v2:r.v2&&r.v2!==r.v1?"–"+r.v2:"");
+}
+/* «1 Пет 1:7», «1 петра 1», «Иак» — the sermons on that place; otherwise words of the title, place or note */
+function smParse(q){
+  var m=/^\s*([1-4]?)\s*([А-Яа-яЁё][А-Яа-яЁё .]*?)\.?\s*(?:(\d{1,3})(?:\s*:\s*(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?)?)?\s*$/.exec(q||""), num, nm, id=null, i, b, bn;
+  if(!m||!BOOKS.length) return null;
+  num=m[1]; nm=bkNorm(m[2]); if(nm.length<2) return null;
+  if(num&&(nm==="ин"||nm==="иоан")) nm="иоанна";
+  if(!num&&BK_AL[nm]) id=BK_AL[nm];
+  else for(i=0;i<BOOKS.length;i++){
+    b=BOOKS[i].s; bn=(/^([1-4])\s/.exec(b)||[])[1]||"";
+    if(bn===num&&bkNorm(b.replace(/^[1-4]\s/,"")).indexOf(nm)===0){ id=BOOKS[i].id; break; }
+  }
+  if(!id) return null;
+  var c=m[3]?+m[3]:0, v1=m[4]?+m[4]:0, v2=m[5]?+m[5]:v1;
+  return {b:id,a:c?c*1000+(v1||0):0,z:c?c*1000+(v1?v2:999):999999};
+}
+function smHit(d,q,pr){
+  var r=d.ref||{};
+  if(pr&&r.b===pr.b){ var sa=(r.c1||0)*1000+(r.v1||0), sz=(r.c2||r.c1||0)*1000+(r.v2||999); if(pr.a<=sz&&sa<=pr.z) return true; }
+  return [d.title,smRefT(r),d.place,tkDate(d.date),d.note].join(" ").toLowerCase().replace(/ё/g,"е").indexOf(q.toLowerCase().replace(/ё/g,"е"))>=0;
+}
+function smFilter(){
+  var q=SM.q.trim(), pr=q?smParse(q):null, n=0;
+  Array.prototype.forEach.call(document.querySelectorAll("#bookList .smi"),function(b){ var ok=!q||smHit(C.SM[b.dataset.smOpen]||{},q,pr); b.style.display=ok?"":"none"; if(ok) n++; });
+  Array.prototype.forEach.call(document.querySelectorAll("#bookList .smg"),function(g){ var any=false, x=g.nextElementSibling; while(x&&x.classList.contains("smi")){ if(x.style.display!=="none") any=true; x=x.nextElementSibling; } g.style.display=any?"":"none"; });
+  var e=$("#smNone"); if(e) e.style.display=q&&!n?"":"none";
+}
+function renderSermList(){
+  var all=smAll(), h='<div class="tkl-h"><span class="snote">Готовые проповеди. Сохраняются из отрывка: меню ▾ у названия → «Проповедь готова».</span></div>', last="";
+  if(all.length) h+='<input class="sm-f" type="search" placeholder="Найти: 1 Пет 1:7 или название" aria-label="Найти проповедь">';
+  h+=all.length?all.map(function(d){
+    var r=d.ref||{}, bk=bookById(r.b), g=bk?bk.f||bk.s:"Без места Писания", head="";
+    if(g!==last){ head='<h3 class="smg">'+esc(g)+'</h3>'; last=g; }
+    return head+'<button class="tki smi'+(SM.cur===d.id?' cur':'')+'" data-sm-open="'+d.id+'"><b>'+esc(d.title||"Без названия")+'</b><span>'+esc([smRefT(r),tkDate(d.date),d.place].filter(Boolean).join(" · "))+'</span></button>';
+  }).join("")+'<div class="snote" id="smNone" style="display:none;padding:6px 8px">Ничего не нашлось.</div>':'<div class="snote" style="padding:6px 8px">Готовых проповедей пока нет.</div>';
+  var bl=$("#bookList"), f=bl.querySelector(".sm-f"), had=f&&document.activeElement===f;
+  bl.innerHTML=h; f=bl.querySelector(".sm-f"); if(f){ f.value=SM.q; if(had) f.focus(); } smFilter();
+}
+function smFileIcon(n){ return /\.pptx?$/i.test(n)?"Презентация":/\.docx?$/i.test(n)?"Word":/\.html?$/i.test(n)?"Файл для зала":/\.pdf$/i.test(n)?"PDF":"Файл"; }
+function smSize(b){ return b>=1048576?(b/1048576).toFixed(1).replace(".",",")+" МБ":Math.max(1,Math.round(b/1024))+" КБ"; }
+function renderSermPage(force){
+  var el=$("#bookPage"), d=SM.cur&&C.SM[SM.cur];
+  $("#lib").classList.toggle("show-book",!!d);
+  var ae=document.activeElement;
+  if(!force&&d&&ae&&el.contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)) return;
+  if(!d){ el.innerHTML='<div class="empty"><b>Мои проповеди</b><br>Здесь лежат готовые проповеди: копия на день, когда проповедь была готова, с датой и местом. Её можно открыть, провести с «Кафедры», показать слайды и скачать файлы. Правки рабочего отрывка эту копию не меняют.<br><br>Чтобы добавить проповедь, откройте отрывок, нажмите ▾ у названия и выберите «Проповедь готова». Найти проповедь можно слева: по месту Писания («1 Пет 1:7» найдёт и проповедь на 1:3–9) или по словам названия.</div>'; return; }
+  var places={}; Object.keys(C.SM).forEach(function(id){ var p=(C.SM[id].place||"").trim(); if(p) places[p]=1; });
+  var fl=(d.files||[]), S2=d.S||{}, nb=(S2.blocks||[]).length, nw=0;
+  (S2.blocks||[]).forEach(function(b){ nw+=words(b.text||""); });
+  var h='<div class="tk sm" id="smEd"><h1 class="smh">'+esc(d.title||"Без названия")+'</h1>'+
+    '<div class="smmeta">'+esc([smRefT(d.ref),tkDate(d.date),d.place].filter(Boolean).join(" · "))+(nw?' <span>· '+nb+' блоков · около '+Math.max(1,Math.round(nw/110))+' мин</span>':'')+'</div>'+
+    '<div class="smact"><button class="on" data-sm="kaf">Кафедра</button><button data-sm="open">Открыть конспект</button><button data-sm="show">▶ Показ</button></div>'+
+    '<h3>Файлы</h3><div class="smfiles">'+(fl.length?fl.map(function(f,i){ return '<button class="smfile" data-sm="file" data-i="'+i+'"><b>'+esc(smFileIcon(f.n))+'</b><span>'+esc(f.n)+(f.size?' · '+smSize(f.size):'')+'</span></button>'; }).join(""):'<div class="snote">Своих файлов пока нет. Word и файл для зала можно собрать кнопками ниже.</div>')+'</div>'+
+    '<div class="smact"><button data-sm="docx">Word из приложения</button><button data-sm="hall">Файл для зала</button><label class="filebtn">+ Прикрепить файл<input type="file" data-sm-att="1"></label></div>'+
+    '<div class="snote">Файлы хранятся в вашем закрытом репозитории на GitHub, скачать их можно на любом устройстве с включённой синхронизацией.</div>'+
+    '<h3>Сведения</h3><datalist id="smPl">'+Object.keys(places).sort().map(function(p){ return '<option value="'+esc(p)+'">'; }).join("")+'</datalist>'+
+    '<div class="tkg"><label class="tkw">Название<input class="smf" data-smf="title" value="'+esc(d.title||"")+'"></label>'+
+    '<label class="tkch">Где проповедовал<input class="smf" data-smf="place" list="smPl" autocomplete="off" placeholder="Церковь, город" value="'+esc(d.place||"")+'"></label>'+
+    '<label class="tkd">Дата<input class="smf" data-smf="date" type="date" value="'+esc(d.date||"")+'"></label></div>'+
+    '<label class="tkl">Заметка<textarea class="smf" data-smf="note" rows="2" placeholder="Где ещё проповедовал, что изменить в следующий раз">'+esc(d.note||"")+'</textarea></label>'+
+    '<div class="tkfoot">'+(d.pid&&C.P[d.pid]?'<button data-sm="src">Рабочий отрывок</button>':'')+'<span class="tkst" id="smSt">'+(SM.saved?'Сохранено в '+hhmm(SM.saved):'')+'</span><button class="ghost" data-sm="del">Удалить</button></div></div>';
+  el.innerHTML=h;
+  Array.prototype.forEach.call(el.querySelectorAll("textarea"),tkGrow);
+}
+function smSaveNow(){
+  clearTimeout(SM.tm); SM.tm=null; var d=SM.cur&&C.SM[SM.cur]; if(!d) return;
+  return C.db.doc("sermons/"+d.id).set(clone(d)).then(function(){ SM.saved=Date.now(); var st=$("#smSt"); if(st){ st.textContent="Сохранено в "+hhmm(SM.saved); st.classList.remove("bad"); } },
+    function(){ var st=$("#smSt"); if(st){ st.textContent="Не сохранилось!"; st.classList.add("bad"); } });
+}
+function smFlush(){ if(SM.tm) smSaveNow(); }
+window.addEventListener("pagehide",smFlush);
+/* opening a ready sermon: its own copy in the editor, nothing is written back */
+function smOpen(id,act){
+  var d=C.SM[id]; if(!d||!d.S) return;
+  smFlush();
+  var st=normalize(clone(d.S)), r=d.ref||{};
+  enterWork("sm-"+id,{book:r.b||"",c1:r.c1,v1:r.v1,c2:r.c2,v2:r.v2,title:st.title,theme:st.theme,status:"done",n:st.phrases.length,k:0,at:d.at},st,d.at);
+  C.cur.ro=id; document.body.classList.add("m-ro"); cloudSt("Готовая проповедь · правки не сохраняются");
+  setTimeout(function(){ if(em()!=="sermon") clickId("gSermon"); if(act) setTimeout(function(){ clickId(act); },80); },60);
+}
+async function smFile(f){
+  if(!SY.cfg){ say("Файлы лежат на GitHub. Включите «Синхронизация» на этом устройстве (меню ☰)"); return; }
+  libSt("Скачиваю «"+f.n+"»…");
+  try{
+    var r=await fetch("https://api.github.com/repos/"+SY.cfg.repo+"/contents/"+syPath(f.p),{cache:"no-store",headers:{"Authorization":"Bearer "+SY.cfg.token,"Accept":"application/vnd.github.raw+json","X-GitHub-Api-Version":"2022-11-28"}});
+    if(!r.ok) throw new Error("http "+r.status);
+    var bl=await r.blob(); libSt("");
+    deliver(f.n,bl,function(msg){ say(msg); });
+  }catch(e){ libSt("Файл не скачался: "+(String(e.message).indexOf("404")>=0?"его нет в репозитории":"нет связи с GitHub"),"bad"); }
+}
+function smB64(file){ return new Promise(function(ok,no){ var fr=new FileReader(); fr.onload=function(){ ok(String(fr.result).replace(/^data:[^,]*,/,"")); }; fr.onerror=no; fr.readAsDataURL(file); }); }
+async function smAttach(file){
+  var d=SM.cur&&C.SM[SM.cur]; if(!d||!file) return;
+  if(!SY.cfg){ say("Чтобы прикреплять файлы, включите «Синхронизация» (меню ☰)"); return; }
+  if(file.size>50*1048576){ say("Файл больше 50 МБ: GitHub его не примет"); return; }
+  var name=file.name.replace(/[\\\/:*?"<>|]+/g,"_"), path="data/files/"+d.id+"/"+name, sha=null;
+  libSt("Загружаю «"+name+"»…");
+  try{
+    var b64=await smB64(file);
+    try{ var ex=await syApi("GET","/contents/"+syPath(path)); sha=ex&&ex.sha; }catch(e){ if(e.code!==404) throw e; }
+    var body={message:"Файл проповеди: "+name,content:b64,branch:SY.cfg.branch||"main"}; if(sha) body.sha=sha;
+    await syApi("PUT","/contents/"+syPath(path),body);
+    d.files=(d.files||[]).filter(function(f){ return f.p!==path; }); d.files.push({n:name,p:path,size:file.size});
+    d.at=Date.now(); await smSaveNow(); libSt("Файл прикреплён"); setTimeout(function(){ libSt(""); },2500); renderSermPage(true);
+  }catch(e){ libSt("Файл не загрузился: "+syErrText(e),"bad"); }
+}
+function smAct(b){
+  var a=b.dataset.sm, d=SM.cur&&C.SM[SM.cur]; if(!d) return;
+  if(a==="kaf") smOpen(d.id,"btnKaf");
+  else if(a==="open") smOpen(d.id);
+  else if(a==="show") smOpen(d.id,"btnShow");
+  else if(a==="docx") smOpen(d.id,"btnDocx");
+  else if(a==="hall") smOpen(d.id,"btnExport");
+  else if(a==="file"){ var f=(d.files||[])[+b.dataset.i]; if(f) smFile(f); }
+  else if(a==="src"){ if(d.pid&&C.P[d.pid]) openPassage(d.pid); }
+  else if(a==="del"){
+    if(!b.dataset.arm){ b.dataset.arm="1"; b.textContent="Точно удалить?"; b.classList.add("arm"); setTimeout(function(){ if(b.isConnected){ delete b.dataset.arm; b.textContent="Удалить"; b.classList.remove("arm"); } },3500); return; }
+    var id=d.id; clearTimeout(SM.tm); SM.tm=null; delete C.SM[id]; SM.cur=null;
+    C.db.doc("sermons/"+id).delete().catch(function(){ libSt("Не удалено: хранилище недоступно. Обновите страницу и повторите","bad"); });
+    renderSermList(); renderSermPage(true); libSt("Проповедь удалена из «Моих проповедей». Рабочий отрывок остался"); setTimeout(function(){ libSt(""); },3000);
+  }
+}
+$("#bookPage").addEventListener("input",function(e){
+  var t=e.target, d=SM.cur&&C.SM[SM.cur]; if(!d||!t.classList.contains("smf")) return;
+  d[t.dataset.smf]=t.value; d.at=Date.now(); if(t.tagName==="TEXTAREA") tkGrow(t);
+  clearTimeout(SM.tm); SM.tm=setTimeout(smSaveNow,700); if(t.dataset.smf!=="note") renderSermList();
+});
+$("#bookPage").addEventListener("change",function(e){ var t=e.target; if(t.dataset&&t.dataset.smAtt){ var f=t.files&&t.files[0]; t.value=""; if(f) smAttach(f); } });
+$("#bookList").addEventListener("input",function(e){ if(e.target.classList.contains("sm-f")){ SM.q=e.target.value; smFilter(); } });
+/* «Проповедь готова»: the open passage is copied into «Мои проповеди» */
+async function smReady(){
+  if(!C.cur||C.cur.ro) return;
+  try{ await flush(); }catch(e){}
+  var m=C.cur.meta, places={}, w=document.createElement("div");
+  Object.keys(C.SM).forEach(function(id){ var p=(C.SM[id].place||"").trim(); if(p) places[p]=1; });
+  var prev=Object.keys(C.SM).map(function(id){ return C.SM[id]; }).filter(function(x){ return x.pid===C.cur.id; });
+  w.className="syd";
+  w.innerHTML='<p>Сохранится копия проповеди как она есть сейчас: текст, слайды, разбор. Дальнейшие правки отрывка её не изменят.'+(prev.length?' У этого отрывка уже есть '+prev.length+' сохранённ'+(prev.length===1?'ая копия':'ых копии')+': будет ещё одна.':'')+'</p>'+
+    '<datalist id="smPl2">'+Object.keys(places).sort().map(function(p){ return '<option value="'+esc(p)+'">'; }).join("")+'</datalist>'+
+    '<label>Название<input id="smT" value="'+esc(S.theme.trim()||refT())+'"></label>'+
+    '<label>Дата<input id="smD" type="date" value="'+tkToday()+'"></label>'+
+    '<label>Где проповедую<input id="smP" list="smPl2" autocomplete="off" placeholder="Церковь, город"></label>'+
+    '<div class="sybtn"><button id="smGo" class="on">Сохранить в «Мои проповеди»</button></div><p id="smMsg" role="status"></p>';
+  openModal("Проповедь готова","",w,"");
+  w.querySelector("#smGo").addEventListener("click",async function(){
+    var id="s"+uid().slice(1), st=JSON.parse(lastSnap); st.title=refT()||st.title;
+    var d={id:id,kind:"sermon",at:Date.now(),created:Date.now(),title:w.querySelector("#smT").value.trim()||refT(),date:w.querySelector("#smD").value,place:w.querySelector("#smP").value.trim(),note:"",
+      pid:C.cur.id,ref:{b:m.book,c1:m.c1,v1:m.v1,c2:m.c2,v2:m.v2},S:st,files:[]};
+    try{ await C.db.doc("sermons/"+id).set(d); C.SM[id]=d; closeModal(); say("Сохранено в «Мои проповеди»"); syLater(1500); }
+    catch(e){ w.querySelector("#smMsg").textContent="Не сохранилось: хранилище не ответило. Повторите."; }
+  });
+}
+function setLibView(v){ tkFlush(); smFlush(); L.view=v; if(v!=="talks"){ TK.cur=null; TK.doc=null; TK.pick=null; } if(v!=="serm") SM.cur=null; $("#lCont").classList.remove("open"); renderLib(); if(v==="talks") renderTalkPage(true); if(v==="serm") renderSermPage(true); }
 function renderLib(){ renderBookList(); renderBookPage(); }
 function lcFilter(q){ q=q.trim().toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll("#lCont .lc-i"),function(b){ b.style.display=!q||b.dataset.q.indexOf(q)>=0?"":"none"; }); }
 document.addEventListener("input",function(e){ if(e.target.classList&&e.target.classList.contains("lc-f")) lcFilter(e.target.value); });
-function goHome(){ tkFlush(); L.view="bible"; TK.cur=null; TK.doc=null; TK.pick=null; L.book=null; L.tab="list"; L.a=L.b=null; $("#lCont").classList.remove("open"); renderLib(); }
+function goHome(){ tkFlush(); smFlush(); SM.cur=null; L.view="bible"; TK.cur=null; TK.doc=null; TK.pick=null; L.book=null; L.tab="list"; L.a=L.b=null; $("#lCont").classList.remove("open"); renderLib(); }
 function lDrawer(o){
   var d=$("#lDrawer"), was=d.classList.contains("open");
   if(o) bkHint(); d.classList.toggle("open",o); $("#lBack").classList.toggle("open",o);
@@ -4956,6 +5148,10 @@ $("#lib").addEventListener("click",function(e){
   if(t.closest("#lDrawer")&&t.closest("button,label")) setTimeout(function(){ lDrawer(false); },0);
   if(t.closest("#lHome")){ goHome(); return; }
   if(t.closest("#lTalks")){ if(L.view==="talks"){ if(TK.cur) tkClose(); } else setLibView("talks"); return; }
+  if(t.closest("#lSerm")){ if(L.view==="serm"){ if(SM.cur){ smFlush(); SM.cur=null; renderLib(); } } else setLibView("serm"); return; }
+  if((b=t.closest("[data-sm-go]"))){ setLibView("serm"); SM.cur=b.dataset.smGo; renderLib(); renderSermPage(true); $("#bookPage").scrollTop=0; return; }
+  if((b=t.closest("[data-sm-open]"))){ smFlush(); SM.cur=b.dataset.smOpen; SM.saved=0; renderSermList(); renderSermPage(true); $("#bookPage").scrollTop=0; return; }
+  if((b=t.closest("[data-sm]"))){ smAct(b); return; }
   if((b=t.closest("[data-tk-open]"))){ if(L.view!=="talks") setLibView("talks"); tkOpen(b.dataset.tkOpen); return; }
   if((b=t.closest("[data-tk]"))){ tkAct(b); return; }
   if(t.closest(".lc-btn")){ var lc=$("#lCont"); lc.classList.toggle("open"); var f=lc.querySelector(".lc-f"); if(f&&lc.classList.contains("open")&&!narrow()) f.focus(); return; }
@@ -4999,7 +5195,7 @@ $("#btnBackup").addEventListener("click",async function(){
     tkFlush();
     var qi=await C.db.collection("imgs").limit(1000).get(), imgs={};
     qi.docs.forEach(function(d){ imgs[d.id]=d.data(); });
-    var json=JSON.stringify({kind:"razbor-slova-backup",v:1,at:Date.now(),passages:C.P,books:C.BK,bodies:bodies,talks:C.TK,imgs:imgs});
+    var json=JSON.stringify({kind:"razbor-slova-backup",v:1,at:Date.now(),passages:C.P,books:C.BK,bodies:bodies,talks:C.TK,sermons:C.SM,imgs:imgs});
     libSt("");
     lsSet("rs-last-backup",String(Date.now())); bkHint();
     deliver("VDMA_копия_"+ddmm(Date.now()).replace(/\./g,"-")+".json",new Blob([json],{type:"application/json"}),function(msg){
@@ -5564,6 +5760,7 @@ function qMainDone(){
 var HELP='<div class="help">'+
 '<h4>О приложении</h4><p><b>VDMA</b> — Verbum Domini Manet in Aeternum, «Слово Господне пребывает вовек» (Ис. 40:8; 1 Пет. 1:25).<br>Девиз Реформации: Писание — высший авторитет для веры и жизни.<br>Оформление следует за первопечатными Библиями: бумага, чёрные чернила и красная строка.<br>Знак приложения — крест с буквами V·D·M·A по четвертям: так девиз изображали в эпоху Реформации.<br>А в 1517 году, в тот же год, когда началась Реформация, Франциск Скорина из Полоцка напечатал в Праге Псалтирь «людем посполитым к доброму научению» — Писание на понятном народу языке.</p>'+
 '<h4>Как устроено</h4><p>Библиотека: книга → отрывки. Отрывок выбираете сами во вкладке «Читать и выбрать»: нажмите на первый стих, затем на последний, и в отрывок войдут все стихи между ними, сколько угодно. Нажатие на стих ниже или выше двигает границу, «Сбросить» начинает выбор заново. Всё сохраняется в облаке само и видно с ноутбука и телефона. </p>'+
+'<h4>Мои проповеди</h4><p>Готовые проповеди. Когда проповедь готова, откройте отрывок, нажмите ▾ у названия и выберите «Проповедь готова»: сохранится копия с датой и местом. Дальнейшие правки отрывка её не меняют, а открытая копия ничего не записывает. Кнопка «Мои проповеди» на главном экране: поиск по месту Писания («1 Пет 1:7» найдёт и проповедь на 1:3–9) и по словам названия; у проповеди — «Кафедра», показ слайдов, конспект, Word и файл для зала, а также прикреплённые файлы (презентация, Word). Файлы хранятся в закрытом репозитории на GitHub и скачиваются при включённой синхронизации.</p>'+
 '<h4>Конспекты</h4><p>Кнопка «Конспекты» на главном экране: записи чужих проповедей. Укажите проповедника и место Писания, затем записывайте ход мысли пунктами: Enter начинает новый пункт, ▸ делает подпункт, «+ место» добавляет к пункту ссылку из списка. Нажатие на ссылку показывает текст стихов. Внизу итог. Конспекты хранятся и синхронизируются вместе с библиотекой; конспекты по книге видны и на её странице.</p>'+
 '<h4>Два режима</h4><p>Вверху отрывка переключатель. <b>Изучение</b>: текст, структура, вопросы, заметки и пометки. <b>Проповедь</b> (на ноутбуке): слева то, что дало изучение; посередине текст проповеди блоками; справа слайды, которые собираются из блоков сами.</p>'+
 '<h4>Вопросы</h4><p>В отрывке, в среднем поле, рядом со «Структурой» есть «Вопросы»: пять обязательных (место в книге, ход мысли, главная мысль, что текст говорит о Боге, применение) и несколько по необходимости. Под каждым ответом тесты: отмечаете то, что можете показать по тексту. Отмечены все — ответ проверен. Кнопка «Как работать с вопросами» там же.</p><p><b>Комментарии и энциклопедии.</b> В «Вопросах», в разделе «Сверка с комментариями» (открывается после первых трёх вопросов), список толкований к главе отрывка на bible.by: евангельские, реформатские, древние и православные, с меткой традиции у каждого. Кнопка «+ в сверку» заводит запись с этим источником. На английском — ссылка на BibleHub. <b>Энциклопедии Брокгауза и Никифора</b> встроены в приложение: выделите в тексте имя, место, обычай или понятие и нажмите «Энциклопедия» — откроется статья, даже если слово стоит в другом падеже. Вверху переключатель между двумя авторами. Ссылки «см.» внутри статьи кликаются. <b>Брокгауз</b> — евангельские авторы, современные сведения; его полный текст хранится в закрытом хранилище владельца и открывается только на устройствах с включённой «Синхронизацией», у остальных — ссылкой на эту же статью на bible.by. <b>Никифор</b> (1891) — православный автор, сведения XIX века: даты и предания проверяйте. Чтобы энциклопедии работали без интернета, один раз нажмите кнопки «Сохранить…» в вопросе «Фон» (раздел «Ещё вопросы»). Другие словари bible.by открываются ссылкой на нужную букву, для них нужен интернет. Ссылки берутся из названия отрывка, поэтому в нём должны стоять книга и глава.</p>'+
@@ -5614,7 +5811,7 @@ function navAsk(title,text,yes,yesT){
 function navCanBack(){
   if(OPS.on||OPS.hall) return false;
   return $("#modal").classList.contains("open")||!!POP||!!(relPop&&relPop.classList.contains("open"))||$("#lDrawer").classList.contains("open")||!!$("#pDrawer.open")||
-    KF.open||show.open||ED.open||(view==="work"&&MODE==="cloud")||(view==="lib"&&(L.view==="talks"||!!L.book||$("#lCont").classList.contains("open")));
+    KF.open||show.open||ED.open||(view==="work"&&MODE==="cloud")||(view==="lib"&&(L.view==="talks"||L.view==="serm"||!!L.book||$("#lCont").classList.contains("open")));
 }
 function navArm(){ if(NAV.guard||!navCanBack()) return; try{ history.pushState({rsg:1},""); NAV.guard=true; }catch(e){} }
 function navBack(){
@@ -5629,13 +5826,14 @@ function navBack(){
   if(view==="work"){
     if(MODE!=="cloud") return false;
     /* back from a passage goes to its book, not to the start page */
-    var bk=C.cur&&C.cur.meta&&C.cur.meta.book;
+    var bk=C.cur&&!C.cur.ro&&C.cur.meta&&C.cur.meta.book;
     leaveWork().then(function(){ if(bk&&view==="lib"&&!L.book){ L.book=bk; L.tab="list"; L.ch=1; L.a=L.b=null; renderLib(); navArm(); } });
     return true;
   }
   if(view==="lib"){
     if($("#lCont").classList.contains("open")){ $("#lCont").classList.remove("open"); return true; }
     if(L.view==="talks"){ if(TK.cur) tkClose(); else setLibView("bible"); return true; }
+    if(L.view==="serm"){ if(SM.cur){ smFlush(); SM.cur=null; renderLib(); } else setLibView("bible"); return true; }
     if(L.book){ goHome(); return true; }
   }
   return false;
@@ -5836,6 +6034,14 @@ function oldLocal(){
       renderTalkList();
       if(TK.cur){ var nd=C.TK[TK.cur]; if(!nd){ TK.cur=null; TK.doc=null; renderTalkPage(true); } else if((nd.at||0)>(TK.doc.at||0)){ TK.doc=clone(nd); renderTalkPage(); } }
     }else if(L.book&&L.tab==="list") renderBookPage();
+  },function(){});
+  db.collection("sermons").limit(2000).onSnapshot(function(q){
+    var M={}; q.docs.forEach(function(d){ M[d.id]=clone(d.data()); });
+    var cd=SM.cur&&SM.tm&&C.SM[SM.cur]; if(cd) M[cd.id]=cd;
+    C.SM=M;
+    if(view!=="lib") return;
+    if(L.view==="serm"){ renderSermList(); if(SM.cur&&!C.SM[SM.cur]) SM.cur=null; renderSermPage(); }
+    else if(L.book&&L.tab==="list") renderBookPage();
   },function(){});
   db.collection("books").limit(200).onSnapshot(function(q){
     q.docs.forEach(function(d){ if(!sheetDirty[d.id]) C.BK[d.id]=clone(d.data()); });
