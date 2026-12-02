@@ -2801,7 +2801,7 @@ $("#btnShow").addEventListener("click",function(){ openShow(0); });
 /* ---------- Кафедра: the sermon live, for the preacher's own device ----------
    One step is one sermon block (also blocks without a slide). The device does not know what the hall shows:
    the operator turns the slides from his own file, the slide numbers are the common language. */
-var KF={items:[],open:false,i:0,t0:0,b0:0,tm:null,th:[],steps:[],first:{},last:{},wl:null,vw:0,vh:0,port:false,pass:null,k:1,big:false,list:false,num:"",numT:0};
+var KF={items:[],open:false,i:0,s:0,t0:0,b0:0,tm:null,th:[],steps:[],first:{},last:{},wl:null,vw:0,vh:0,port:false,pass:null,k:1,big:false,list:false,num:"",numT:0};
 try{ KF.k=Math.max(.7,Math.min(1.6,+localStorage.getItem("vdma-kf-k")||1)); KF.big=localStorage.getItem("vdma-kf-big")==="1"; }catch(e){}
 /* a slide in a few words, for the list of all slides and the chips: its kind and the beginning of what it shows */
 function kfStepLabel(st){
@@ -2820,7 +2820,8 @@ function kfStepLabel(st){
 function kfGoSlide(n){
   n=+n; if(!(n>=0&&n<KF.steps.length)){ say("Слайда № "+n+" нет"); return false; }
   var j=kfIdx(kfB(KF.steps[n])); if(j<0) return false;
-  KF.list=false; if(j===KF.i) kfRender(); else kfGo(j); return true;
+  var a=KF.first[KF.items[j].id];
+  KF.list=false; kfGo(j,a!=null?n-a:0); return true;
 }
 function kfListHTML(){
   var h=[], sec="", cur=kfSlides(KF.i), lastB=null;
@@ -2879,21 +2880,22 @@ function kfThumb(i,w){
 /* which slide belongs to the block, which one stays on screen, which comes next */
 function kfSlides(i){
   var b=KF.items[i], a=KF.first[b.id], z=KF.last[b.id], st=KF.steps, j, cur, nx=-1, own=a!=null;
-  if(own) cur=a;
+  if(own) cur=a+Math.max(0,Math.min(KF.s,z-a));
   else{ cur=0; var seen=false; for(j=0;j<st.length;j++){ var x=st[j], xb=kfB(x); if(xb){ seen=true; var bi=kfIdx(xb); if(bi<i) cur=j; else if(bi>i) break; } else if(!seen) cur=j; } }
   var from=own?z:cur;
-  for(j=from+1;j<st.length;j++){ if(!kfB(st[j])||kfIdx(kfB(st[j]))>i){ nx=j; break; } }
+  if(own&&cur<z) nx=cur+1;
+  else for(j=from+1;j<st.length;j++){ if(!kfB(st[j])||kfIdx(kfB(st[j]))>i){ nx=j; break; } }
   return {own:own,cur:cur,a:a,z:z,nx:nx};
 }
 function kfIdx(id){ for(var i=0;i<KF.items.length;i++) if(KF.items[i].id===id) return i; return -1; }
 function kfB(st){ return st.b||(st.t==="title"?"__title":st.t==="read"?"__read":st.t==="main"?"__main":st.t==="sum"?"__sum":""); }
-function kfNum(sl){ return sl.own&&sl.z>sl.a?sl.a+"–"+sl.z:String(sl.cur); }
+function kfNum(sl){ return sl.own&&sl.z>sl.a?sl.cur+" ("+(sl.cur-sl.a+1)+" из "+(sl.z-sl.a+1)+")":String(sl.cur); }
 function kfPara(t){
   var h=fmt(t.replace(/\r/g,"").trim());
   return h.split(/\n\s*\n/).map(function(p){ return "<p>"+p.replace(/\n/g,"<br>")+"</p>"; }).join("");
 }
 /* a block without its own text: what to say is taken from its slide */
-function kfSlideText(b){
+function kfSlideText(b,pg){
   var s=b.sl, h="", i, w, m;
   if(b.id==="__title") return kfPara(s.text)+(s.cap?'<p class="kfq">'+esc(s.cap)+'</p>':"");
   if(s.t==="thesis"||s.t==="word"){
@@ -2906,10 +2908,10 @@ function kfSlideText(b){
   }else if(s.t==="image"){
     if(s.text.trim()) h+=kfPara(s.text); else h+='<p class="kfe">Картинка без подписи.</p>';
   }else if(s.t==="read"){
-    w=[]; var ps=[], vr=vrOf(s), A=vr?vr[0]:0, B=vr?vr[1]:T.length;
+    w=[]; var ps=[], vr=vrOf(s), A=pg?pg.ra:vr?vr[0]:0, B=pg?pg.rb:vr?vr[1]:T.length;
     for(i=A;i<B;i++){ if(isNum(T[i])&&w.length){ ps.push(w.join(" ")); w=[]; } w.push(isNum(T[i])?'<sup>'+esc(T[i])+'</sup>':esc(T[i])); }
     if(w.length) ps.push(w.join(" "));
-    h+=(S.title?'<p class="kfq">'+esc(vr?vrTitle(vr):S.title)+'</p>':'')+ps.map(function(x){ return '<p class="kfrd">'+x+'</p>'; }).join("");
+    h+=(S.title?'<p class="kfq">'+esc(pg?vrTitle([A,B]):vr?vrTitle(vr):S.title)+'</p>':'')+ps.map(function(x){ return '<p class="kfrd">'+x+'</p>'; }).join("");
   }else if(s.t==="phrase"){
     var ph=byId(s.ref);
     if(ph) h+='<p>'+(s.to.trim()?fmt(s.to):esc(bareRange(ph.s,ph.e-1)))+'</p>';
@@ -2932,8 +2934,11 @@ function kfRender(){
   }).join("");
   var lab=(i+1)+(ph?' / ':' из ')+n+' · '+esc(kfLabel(b));
   var sx=b.text.trim()?"":kfSlideText(b);
-  var body=b.text.trim()?kfPara(b.text):sx?'<div class="kfsx">Со слайда</div>'+sx:'<p class="kfe">У блока нет ни текста, ни слайда.</p>';
-  var next=nb?'<span class="kfnl">Дальше · '+esc(kfLabel(nb))+'</span><span class="kfnt">'+esc(clip((nb.text.trim()?unfmt(nb.text):kfSlideText(nb).replace(/<sup>[^<]*<\/sup>/g,"").replace(/<[^>]+>/g," ").replace(/&laquo;|&raquo;/g,"").replace(/&[a-z]+;/g," ")).replace(/\s+/g," ").trim(),180))+'</span>':'<span class="kfnl">Это последний блок</span>';
+  /* a reading: its words to read, the page that is on screen now */
+  var pg=sl.own&&KF.steps[sl.cur]&&KF.steps[sl.cur].t==="read"?KF.steps[sl.cur]:null;
+  if(b.sl.t==="read") sx=kfSlideText(b,pg);
+  var body=b.text.trim()?kfPara(b.text)+(sx?'<div class="kfsx">Читать</div>'+sx:''):sx?'<div class="kfsx">Со слайда</div>'+sx:'<p class="kfe">У блока нет ни текста, ни слайда.</p>';
+  var next=sl.own&&sl.cur<sl.z?'<span class="kfnl">Дальше · слайд № '+(sl.cur+1)+' этого же блока</span><span class="kfnt">'+esc(kfStepLabel(KF.steps[sl.cur+1]))+'</span>':nb?'<span class="kfnl">Дальше · '+esc(kfLabel(nb))+'</span><span class="kfnt">'+esc(clip((nb.text.trim()?unfmt(nb.text):kfSlideText(nb).replace(/<sup>[^<]*<\/sup>/g,"").replace(/<[^>]+>/g," ").replace(/&laquo;|&raquo;/g,"").replace(/&[a-z]+;/g," ")).replace(/\s+/g," ").trim(),180))+'</span>':'<span class="kfnl">Это последний блок</span>';
   var sTitle=sl.own?'Слайд этого блока <b>№ '+kfNum(sl)+'</b>':'Своего слайда нет · на экране <b>№ '+sl.cur+'</b>';
   var nTitle=sl.nx>=0?'Следующий <b>№ '+sl.nx+'</b>':'Слайды кончились';
   var scrN=sl.own?kfNum(sl):String(sl.cur), scrL=kfStepLabel(KF.steps[sl.cur]);
@@ -2975,11 +2980,17 @@ function kfTick(){
   if(p){ p.textContent=ph?(over?"+"+Math.max(1,Math.round((be-pl)/60000)):kfMin(be)):"блок идёт "+Math.floor(be/60000)+" мин · план "+Math.max(1,Math.round(pl/60000)); p.classList.toggle("over",over); }
   if(c) c.textContent=kfClock();
 }
-function kfGo(j){
-  j=Math.max(0,Math.min(KF.items.length-1,j)); if(j===KF.i) return;
-  KF.i=j; KF.b0=Date.now(); KF.pass.i=j; KF.pass.b0=KF.b0; kfRender();
+function kfGo(j,sub){
+  j=Math.max(0,Math.min(KF.items.length-1,j)); if(j===KF.i&&sub==null) return;
+  var id=KF.items[j].id, n=(id in KF.first)?KF.last[id]-KF.first[id]:0;
+  KF.s=sub==null?0:Math.max(0,Math.min(n,sub)); KF.pass.s=KF.s;
+  if(j!==KF.i){ KF.i=j; KF.b0=Date.now(); KF.pass.i=j; KF.pass.b0=KF.b0; }
+  kfRender();
   var m=$("#kaf .kftx"); if(m) m.scrollTop=0;
 }
+/* a block with several slides (a long reading) shows them one by one before the next block */
+function kfNext(){ var sl=kfSlides(KF.i); if(sl.own&&sl.cur<sl.z){ kfGo(KF.i,KF.s+1); return; } kfGo(KF.i+1); }
+function kfPrev(){ if(KF.s>0){ kfGo(KF.i,KF.s-1); return; } if(KF.i>0) kfGo(KF.i-1,1e6); }
 function kfWake(){
   if(!KF.open||!navigator.wakeLock||document.visibilityState!=="visible") return;
   try{ navigator.wakeLock.request("screen").then(function(w){ KF.wl=w; var e=$("#kfWl"); if(e) e.textContent=" · экран не гаснет"; },function(){}); }catch(e){}
@@ -2992,7 +3003,7 @@ function openKaf(){
   /* leaving by mistake and coming back keeps the place and the time, for the same passage within three hours */
   var id=(typeof C!=="undefined"&&C.cur&&C.cur.id)||S.title||"", now=Date.now(), p=KF.pass;
   if(!p||p.id!==id||now-p.t0>3*3600000) p=KF.pass={id:id,t0:now,b0:now,i:0};
-  KF.t0=p.t0; KF.b0=p.b0; KF.i=p.i;
+  KF.t0=p.t0; KF.b0=p.b0; KF.i=p.i; KF.s=p.s||0;
   var el=$("#kaf");
   if(!el){
     el=document.createElement("div"); el.id="kaf"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Кафедра"); document.body.appendChild(el);
@@ -3004,7 +3015,7 @@ function openKaf(){
       if(k==="find"){ rsFind(); return; }
       if(k==="list"){ KF.list=!KF.list; kfRender(); return; }
       if(k==="big"){ KF.big=!KF.big; try{ localStorage.setItem("vdma-kf-big",KF.big?"1":"0"); }catch(er){} kfRender(); return; }
-      if(k==="x") closeKaf(); else if(k==="next") kfGo(KF.i+1); else if(k==="prev") kfGo(KF.i-1);
+      if(k==="x") closeKaf(); else if(k==="next") kfNext(); else if(k==="prev") kfPrev();
       else if(k==="up"||k==="dn") kfFont(k==="up"?1:-1);
     });
     el.addEventListener("dblclick",function(e){ if(e.target.closest("#kfT,.kftm")){ KF.t0=KF.b0=KF.pass.t0=KF.pass.b0=Date.now(); kfTick(); } });
@@ -3013,7 +3024,7 @@ function openKaf(){
     el.addEventListener("touchend",function(e){
       if(e.target.closest(".kfcs,button")) return;
       var t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty;
-      if(Date.now()-tt<700&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5) kfGo(KF.i+(dx<0?1:-1));
+      if(Date.now()-tt<700&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5) if(dx<0) kfNext(); else kfPrev();
     },{passive:true});
   }
   KF.open=true; document.body.classList.add("kf-on");
@@ -3042,8 +3053,8 @@ function kfKey(e){
   if(k==="s"||k==="S"||k==="ы"||k==="Ы"){ e.preventDefault(); KF.big=!KF.big; try{ localStorage.setItem("vdma-kf-big",KF.big?"1":"0"); }catch(er){} kfRender(); return; }
   if(KF.list&&k==="Escape"){ e.preventDefault(); KF.list=false; kfRender(); return; }
   if(k==="Escape"){ e.preventDefault(); closeKaf(); }
-  else if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){ e.preventDefault(); kfGo(KF.i+1); }
-  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){ e.preventDefault(); kfGo(KF.i-1); }
+  else if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){ e.preventDefault(); kfNext(); }
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){ e.preventDefault(); kfPrev(); }
   else if(k==="Home"){ e.preventDefault(); kfGo(0); }
   else if(k==="End"){ e.preventDefault(); kfGo(1e6); }
   else if(k==="+"||k==="="){ e.preventDefault(); kfFont(1); }
