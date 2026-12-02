@@ -284,7 +284,7 @@ body.g-sermon .studyonly{display:none !important}
 .sld button:hover{background:#D9A441;color:#000}
 #sermon{display:none}
 #shMeas{position:fixed;left:0;top:0;width:100vw;height:100vh;visibility:hidden;pointer-events:none;z-index:-1;overflow:hidden;padding:6vh 6vw;font-family:Cambria,"PT Serif",Georgia,"Times New Roman",serif}
-.rd-ref{font:700 .42em/1.2 Arial,Helvetica,sans-serif;color:#D9A441;letter-spacing:.03em;margin-bottom:.9em}
+.rd-ref{font:700 .42em/1.2 Arial,Helvetica,sans-serif;font-size:max(.42em,2.8vh);color:#D9A441;letter-spacing:.03em;margin-bottom:.9em}
 .rd-tx{line-height:1.32}
 .rdl{display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--ink-2);font-size:13px}
 .mk-t{font-style:italic}
@@ -481,10 +481,10 @@ button.danger{background:var(--mark)!important;color:#fff!important;border-color
 .im-t{flex:none;text-align:center;line-height:1.25;white-space:pre-wrap;margin-top:.55em;max-width:100%}
 #shBody.im.cov{padding:0;position:relative}
 #shBody.cov .im-i{object-fit:cover;height:100%;flex:none}
-#shBody.cov .im-t{position:absolute;left:0;right:0;bottom:0;margin:0;padding:6vh 7vw 6vh;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.85) 45%)}
+#shBody.cov .im-t{position:absolute;left:0;right:0;bottom:0;margin:0;padding:8vh 7vw 6.5vh;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.88) 50%);text-shadow:0 .2vh .8vh rgba(0,0,0,.9)}
 .bclrl{display:flex;gap:6px;align-items:center;margin-top:6px;font:13px var(--f-ui);color:var(--ink-2)}
 .im-miss{color:#555;font:3vh Arial,Helvetica,sans-serif}
-.im-cr{position:absolute;right:2.2vw;bottom:1.6vh;font:400 1.5vh/1.3 Inter,Arial,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(0,0,0,.6);max-width:45vw;text-align:right;z-index:2}
+.im-cr{position:absolute;right:5.5vw;bottom:1.6vh;font:400 1.5vh/1.3 Inter,Arial,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(0,0,0,.6);max-width:45vw;text-align:right;z-index:2}
 #shBody.im:not(.cov) .im-cr{color:var(--s-dim,#8a8170);text-shadow:none}
 #shBody.im{position:relative}
 #shBody.cov{overflow:hidden}
@@ -634,7 +634,7 @@ html:fullscreen #hallTip{display:none}
 .bsl .bvr select{display:inline-block;width:auto;min-width:4.6em;padding:3px 24px 3px 8px;background-repeat:no-repeat;background-position:right 7px center}
 .bsl .bvr .dim{opacity:.7}
 .bsl .bvx{background:#000;color:#D9A441;border:1px solid #555;border-radius:5px;padding:1px 8px;font-size:12px;cursor:pointer}
-.mk-ref{display:inline-block;font:700 .5em/1.2 Arial,Helvetica,sans-serif;color:#D9A441;letter-spacing:.03em;margin-bottom:.5em}
+.mk-ref{display:inline-block;font:700 .5em/1.2 Arial,Helvetica,sans-serif;font-size:max(.5em,2.8vh);color:#D9A441;letter-spacing:.03em;margin-bottom:.5em}
 .sld img.sth{display:block;max-height:64px;max-width:100%;object-fit:contain;margin-bottom:3px}
 .sld .ed{position:absolute;right:30px;bottom:4px;color:#D9A441;font:700 9.5px Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;pointer-events:none}
 /* the ribbon shows each slide in the chosen look of the hall screen */
@@ -4019,10 +4019,21 @@ function thAnchor(o){
 }
 /* a place of Scripture shown beside the passage belongs to the step before it: the words of that step stay lit */
 function anc(st,n){ var i=n; while(i>0&&st[i].side) i--; return i; }
+/* the column beside the passage is kept only for a run of slides over the same verses where some slide has a thesis:
+   the passage does not jump within the run, and a slide without theses gets the whole width */
+function thRun(st,n){
+  function pas(s){ return !!s&&(/^(word|mark|phrase)$/.test(s.t)||!!s.side); }
+  function key(s){ return JSON.stringify(s.vr||null); }
+  var k=key(st[n]), a=n, b=n, i;
+  while(a>1&&pas(st[a-1])&&key(st[a-1])===k) a--;
+  while(b<st.length-1&&pas(st[b+1])&&key(st[b+1])===k) b++;
+  for(i=a;i<=b;i++) if((st[i].t==="word"&&st[i].text.trim())||st[i].side) return true;
+  return false;
+}
 function drawThesis(st,n,cur){
   var th=$("#shThesis"), items=[], i, v=4.8, ak=anc(st,n), pl=[], cmp=false;
   show.fitTh=null;
-  if(!st.some(function(s){ return (s.t==="word"&&s.text.trim())||s.side; })){ th.className=""; th.innerHTML=""; return; }
+  if(!thRun(st,n)){ th.className=""; th.innerHTML=""; return; }
   /* only the thesis of the word on screen now (with its places); on any other step the column stays, empty, so the passage does not move */
   if(st[ak].t==="word"&&st[ak].text.trim()) items=[ak];
   for(i=ak+1;i<=n;i++) pl.push(i);
