@@ -1470,6 +1470,68 @@ body.kf-on{overflow:hidden}
 .plc .rowb button{min-height:40px;padding:6px 14px;font-size:14px}
 .plc .rowb button.ghost{background:transparent;color:var(--ink-2)}
 .plsel{border-color:var(--mark)}
+.plwkg{margin:-4px 0 16px}
+.plwkg .pll{margin-bottom:4px}
+.plg{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;font:13px var(--f-ui);color:var(--ink-2);margin:3px 0}
+.plg-b{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.plg-b i{display:block;height:100%;border-radius:3px;background:var(--mark)}
+.plg b{font-weight:600;color:var(--ink);min-width:4.6em;text-align:right}
+.plback{margin:0 0 14px;padding:10px 14px;border-radius:var(--r-2);background:var(--card);border:1px solid var(--line);font:15px/1.4 var(--f-text)}
+.plhero{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.plhero b{font:500 56px/1 var(--f-head);color:var(--ink)}
+.plhero span{font:14px var(--f-ui);color:var(--ink-2)}
+.plkpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.plkpi>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-2);padding:12px 14px}
+.plkpi span,.plpace span{display:block;font:12.5px var(--f-ui);color:var(--ink-2)}
+.plkpi b{display:block;font:600 19px/1.25 var(--f-ui);color:var(--ink);margin:3px 0 2px}
+.plkpi em,.plpace em,.plms em{font:normal 12.5px var(--f-ui);color:var(--ink-3)}
+.plnote{font:13.5px/1.45 var(--f-ui);color:var(--ink-2);margin:6px 0}
+.plpace{background:var(--card);border:1px solid var(--line);border-radius:var(--r-2);padding:12px 14px;margin-bottom:8px}
+.plpace b{font:600 17px var(--f-ui);color:var(--ink);margin-right:8px}
+.plpace p{margin:4px 0 0;font:14px/1.4 var(--f-ui);color:var(--ink)}
+.plchart{margin-bottom:6px}
+.plbars{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:120px;align-items:end;border-bottom:1px solid var(--line)}
+.plgoal{position:absolute;left:0;right:0;bottom:var(--goal);border-top:1px dashed var(--ink-3);pointer-events:none}
+.plgoal em{position:absolute;right:0;bottom:2px;font:normal 11px var(--f-ui);color:var(--ink-3);background:var(--bg);padding:0 3px}
+.plbar1{height:100%;min-height:0;padding:0 2px;background:transparent;border:0;border-radius:0;display:flex;align-items:flex-end;cursor:pointer}
+.plbar1 i{display:block;width:100%;min-height:2px;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--mark) 55%,var(--sunk))}
+.plbar1.cur i{background:var(--mark)}
+.plbar1.sel i,.plbar1:hover i{outline:2px solid var(--ink);outline-offset:1px}
+.plbx{display:flex;justify-content:space-between;font:11.5px var(--f-ui);color:var(--ink-3);margin-top:4px}
+.plcap{min-height:1.4em;font:13px var(--f-ui);color:var(--ink);margin-top:6px}
+.plmon{display:grid;grid-template-columns:1.8em repeat(16,minmax(0,1fr));gap:3px;font:11px var(--f-ui);color:var(--ink-3);margin-bottom:2px}
+.plmon::before{content:""}
+.plcal{display:grid;grid-template-columns:1.8em repeat(16,minmax(0,1fr));gap:3px}
+.plwd,.plcol{display:grid;grid-template-rows:repeat(7,1fr);gap:3px}
+.plwd span{font:10.5px/1 var(--f-ui);color:var(--ink-3);display:flex;align-items:center}
+.plcell,.plcol .fut,.plleg i{display:block;aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:3px;cursor:pointer}
+.plcol .fut{background:transparent}
+.h0{background:var(--sunk)}
+.h1{background:color-mix(in srgb,var(--mark) 35%,var(--sunk))}
+.h2{background:color-mix(in srgb,var(--mark) 65%,var(--sunk))}
+.h3{background:var(--mark)}
+.plcell.td{box-shadow:inset 0 0 0 1.5px var(--ink-2)}
+.plcell.sel,.plcell:hover{outline:2px solid var(--ink);outline-offset:1px}
+.plleg{display:flex;align-items:center;gap:4px;justify-content:flex-end;font:11px var(--f-ui);color:var(--ink-3);margin-top:6px}
+.plleg i{width:11px;cursor:default}
+.plms{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font:15px var(--f-text)}
+.plms span{color:var(--ok);font:600 13px var(--f-ui)}
+.plms b{font-weight:560}
+.plms.next{grid-template-columns:auto minmax(0,1fr);background:var(--card);border:1px solid var(--mark);border-radius:var(--r-2);padding:10px 14px;margin-bottom:6px}
+.plms.next span{color:var(--mark)}
+.plms.next em{grid-column:2}
+.plbks{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.plbkc{font:13.5px var(--f-text);padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink-3)}
+.plbkc.part{color:var(--ink);border-color:var(--mark)}
+.plbkc.part i{font:normal 11.5px var(--f-ui);color:var(--ink-2)}
+.plbkc.ok{background:var(--sunk);color:var(--ink);border-color:transparent}
+.plbkc.ok::before{content:"✓ ";color:var(--ok)}
+.pltot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pltot>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-2);padding:10px 8px;text-align:center}
+.pltot b{display:block;font:600 20px var(--f-ui);color:var(--ink)}
+.pltot span{font:12px var(--f-ui);color:var(--ink-2)}
+@media (max-width:760px){ .pltot{grid-template-columns:1fr 1fr} .plhero b{font-size:46px} .pl .btabs button{padding-left:10px;padding-right:10px} }
+
 .pl h3{margin:22px 0 8px}
 .plbk{font:600 13px var(--f-ui);color:var(--mark);margin:14px 0 4px}
 .plwk{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;align-items:start;margin-bottom:5px}
@@ -1543,7 +1605,7 @@ body.kf-on{overflow:hidden}
 </head>
 <body>
 <div id="app"></div>
-<script id="appjs">var __MARKUP__="<div id=\"lib\">\n  <header class=\"lhead\"><button id=\"lMenu\" type=\"button\" title=\"Меню\" aria-label=\"Меню библиотеки\">☰</button><button id=\"lHome\" type=\"button\" title=\"На главную\" aria-label=\"На главную\">⌂</button><span id=\"lTitle\"></span><nav id=\"lTabs\" aria-label=\"Разделы\"><button type=\"button\" data-lt=\"bible\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z\"/></svg><span>Библия</span></button><button type=\"button\" data-lt=\"plan\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4h14v16H5zM8.5 9l1.5 1.5L13 7.5M8.5 15l1.5 1.5L13 13.5M15.5 9.5h.01M15.5 15.5h.01\"/></svg><span class=\"lt-l\">План чтения</span><span class=\"lt-s\">План</span></button><button type=\"button\" data-lt=\"serm\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v16M8 8h8M6 20h12\"/></svg><span class=\"lt-l\">Мои проповеди</span><span class=\"lt-s\">Проповеди</span></button><button type=\"button\" data-lt=\"talks\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 4h9l3 3v13H6zM9 10h6M9 14h6M9 18h3\"/></svg><span>Конспекты</span></button></nav><div id=\"lCont\"></div><button id=\"lFind\" type=\"button\" title=\"Поиск по Библии (Ctrl+K)\">Поиск</button><button id=\"lPlan\" type=\"button\" title=\"План чтения Библии: Новый Завет по 3 главы в день, Ветхий за 2 года\">План чтения</button><button id=\"lSerm\" type=\"button\" title=\"Готовые проповеди: Кафедра, слайды, файлы\">Мои проповеди</button><button id=\"lTalks\" type=\"button\" title=\"Конспекты чужих проповедей\">Конспекты</button><div id=\"lProg\"></div><span id=\"libSt\" role=\"status\"></span><button id=\"btnTheme\" class=\"thm\" title=\"Ночной режим\">☾</button></header><div id=\"lBack\"></div><nav id=\"lDrawer\" aria-label=\"Меню библиотеки\"><div class=\"ldt\"><span class=\"brand\">VDMA</span><button type=\"button\" class=\"pclose\" id=\"lClose\" aria-label=\"Закрыть меню\">×</button></div><div class=\"lmotto\"><b>Слово Господне пребывает вовек</b><i>Verbum Domini Manet in Aeternum</i><i>Ис. 40:8; 1 Пет. 1:25</i></div><div class=\"lver\">версия 19.12 · 75</div><button id=\"btnSync\" class=\"stdonly\" data-s=\"off\">Синхронизация</button><button id=\"btnBackup\" class=\"cloudonly\">Скачать всю библиотеку</button><label class=\"filebtn cloudonly\" title=\"Файл, скачанный кнопкой «Скачать всю библиотеку»\">Загрузить библиотеку из файла<input id=\"impAll\" type=\"file\" accept=\".json,application/json\"></label><button id=\"lThemeD\" type=\"button\">Ночной режим</button><button id=\"btnHelp2\">Справка</button></nav>\n  <div id=\"libBody\"><aside id=\"bookList\" aria-label=\"Книги\"></aside><div id=\"bookPage\"></div></div>\n</div>\n<div id=\"work\">\n<header>\n  <button id=\"btnLib\" class=\"cloudonly\" title=\"На главную\">Главная</button>\n  <input id=\"title\" aria-label=\"Название отрывка\" placeholder=\"Отрывок, например: Римлянам 5:1–5\">\n  <span class=\"seg wideonly\" id=\"modeSeg\" role=\"group\" aria-label=\"Режим работы\"><button id=\"gStudy\" title=\"Изучение (1)\">Изучение</button><button id=\"gSermon\" title=\"Проповедь (2)\">Проповедь</button></span>\n  <button id=\"btnStatus\" class=\"cloudonly\"></button>\n  <button id=\"btnSheet\" class=\"cloudonly studyonly\">Лист книги</button>\n  <button id=\"btnUndo\" title=\"Отменить последнее действие (Ctrl+Z)\">Отменить</button>\n  <button id=\"btnSave\" class=\"wideonly studyonly\">Сохранить в файл</button>\n  <label class=\"filebtn localonly studyonly\">Открыть файл<input id=\"fileIn\" type=\"file\" accept=\".json,application/json\"></label>\n  <button id=\"btnPng\" class=\"wideonly studyonly\">Схема картинкой (PNG)</button>\n  <span class=\"fsz wideonly sermononly\" title=\"Размер шрифта на экране зала\">Шрифт <button id=\"fsDn\" aria-label=\"Шрифт на экране мельче\">−</button><b id=\"fsVal\">100%</b><button id=\"fsUp\" aria-label=\"Шрифт на экране крупнее\">+</button></span><span class=\"fsz wideonly sermononly\" title=\"Вид экрана зала\">Экран <select id=\"shLook\" aria-label=\"Вид экрана зала\"><option value=\"dark\">тёмный</option><option value=\"light\">светлый</option></select></span>\n  <button id=\"btnShow\" class=\"wideonly sermononly on\" title=\"Слайды на весь экран (P)\">▶ Показ</button>\n  <button id=\"btnKaf\" class=\"wideonly sermononly\" title=\"Ваш текст по блокам во время проповеди: крупно, со слайдом и таймером\">Кафедра</button>\n  <button id=\"btnDocx\" class=\"wideonly sermononly\">Текст в Word</button>\n  <button id=\"btnExport\" class=\"cloudonly wideonly sermononly\" title=\"Отдельный файл для показа в зале, работает без интернета\">Файл для зала</button>\n  <button id=\"btnHelp\" class=\"wideonly\">Справка</button>\n  <span id=\"cloudSt\" class=\"cloudonly\"></span>\n  <span id=\"status\" role=\"status\"></span>\n</header>\n<nav id=\"ptabs\"><button data-p=\"text\">Текст</button><button data-p=\"field\">Разбор</button><button data-p=\"notes\">Заметки</button></nav>\n\n<main id=\"main\">\n  <section id=\"left\" aria-label=\"Исходный текст\">\n    <div class=\"phead\">\n      <h2>Текст</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Что делает клик по слову\"><button id=\"tCut\">Резать</button><button id=\"tNote\">Заметки к словам</button></span>\n      <button id=\"btnEdit\" class=\"ghost\">Изменить текст</button>\n    </div>\n    <div class=\"phead\" id=\"srcTools\">\n      <button id=\"cutVerses\">Резать по стихам</button>\n      <button id=\"cutPunct\">По знакам препинания</button>\n      <button id=\"cutReset\" class=\"ghost\">Убрать все разрезы</button>\n    </div>\n    <div class=\"pbody\"><div id=\"srcWrap\"><div id=\"src\"></div><svg id=\"srcMarks\" aria-hidden=\"true\"></svg></div><div id=\"markList\"></div></div>\n    <div id=\"selBar\"></div>\n    <div id=\"srcEdit\">\n      <textarea id=\"srcText\" aria-label=\"Исходный текст\" placeholder=\"Вставьте сюда текст (Синодальный перевод). Номера стихов можно оставить: они станут маленькими цифрами.\"></textarea>\n      <div class=\"rowb\">\n        <button id=\"srcApply\" class=\"on\">Готово</button>\n        <button id=\"srcCancel\">Отмена</button>\n      </div>\n      <div style=\"color:var(--ink-2);font-size:12px\">Разрезы, заметки и текст проповеди сохранятся. Пропадёт только то, что привязано к удалённым словам. Если что-то пошло не так, есть кнопка «Отменить».</div>\n    </div>\n    <div class=\"hint\" id=\"srcHint\"></div>\n  </section>\n\n  <section id=\"mid\" aria-label=\"Рабочее поле\">\n    <div class=\"phead\">\n      <h2>Рабочее поле</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Режим\">\n        <button id=\"mStruct\">Структура</button>\n      </span>\n    </div>\n    <div class=\"pbody\" id=\"midBody\">\n      <div id=\"structure\"></div>\n    </div>\n    <div class=\"hint\" id=\"midHint\"></div>\n  </section>\n\n  <section id=\"right\" aria-label=\"Заметки\">\n    <div class=\"phead\"><h2>Заметки</h2></div>\n    <div class=\"pbody\" id=\"noteBody\">\n      <div id=\"noteHead\"></div>\n      <div id=\"scrWrap\">\n        <label for=\"scr\">На экран</label>\n        <textarea id=\"scr\" rows=\"2\" placeholder=\"Короткий тезис к этому слову\"></textarea>\n        <small>Это увидит зал. Заметка ниже остаётся только у вас.</small>\n      </div>\n      <textarea id=\"notes\" aria-label=\"Заметка\"></textarea>\n      <div id=\"noteList\"></div>\n    </div>\n  </section>\n</main>\n<div id=\"sm\">\n  <section id=\"smL\" aria-label=\"Материалы изучения\">\n    <div class=\"phead\"><h2>Из изучения</h2></div>\n    <div class=\"pbody\"><div id=\"smText\" class=\"tool-mark\"><div class=\"smh\">Текст и пометки</div></div><div id=\"smMat\"></div></div>\n  </section>\n  <section id=\"smM\" aria-label=\"Текст проповеди\">\n    <div class=\"phead\"><h2>Текст проповеди</h2><span id=\"smCount\" class=\"snote\"></span><button id=\"smBuild\">Собрать из разбора</button></div>\n    <div class=\"pbody\" id=\"smBody\">\n      <div class=\"sf\"><label for=\"sTheme\">Название</label><input id=\"sTheme\" placeholder=\"Название проповеди. Первый слайд\"><span></span><label class=\"rdl\"><input type=\"checkbox\" id=\"sRead\"><span id=\"sReadT\">После названия показать полный текст отрывка для чтения</span></label></div>\n      <div id=\"smBlocks\"></div>\n      <button id=\"smAdd\" class=\"ghost\">+ Блок</button>\n      <div class=\"sf\" style=\"margin-top:22px\">\n        <label for=\"sMain\">Главная мысль</label><textarea id=\"sMain\" rows=\"2\" placeholder=\"Одно предложение, которое зал должен унести. Предпоследний слайд\"></textarea>\n        <label for=\"sSum\">Итог</label><textarea id=\"sSum\" rows=\"2\" placeholder=\"К чему зовёт текст. Последний слайд\"></textarea>\n      </div>\n    </div>\n  </section>\n  <section id=\"smR\" aria-label=\"Слайды\">\n    <div class=\"phead\"><h2>Слайды</h2></div>\n    <div class=\"pbody\" id=\"smSlides\"></div>\n  </section>\n</div>\n<footer id=\"wfoot\"><span class=\"brand\">VDMA</span><span class=\"wm\">Слово Господне пребывает вовек</span><span class=\"wr\">Ис. 40:8</span></footer>\n</div>\n\n<datalist id=\"rels\">\n  <option value=\"основание\"><option value=\"причина\"><option value=\"следствие\"><option value=\"цель\"><option value=\"результат\">\n  <option value=\"условие\"><option value=\"уступка\"><option value=\"средство\"><option value=\"образ действия\"><option value=\"время\">\n  <option value=\"пояснение\"><option value=\"противопоставление\"><option value=\"ряд\"><option value=\"вывод\"><option value=\"сравнение\">\n</datalist>\n\n<div id=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mTitle\"><div class=\"box\">\n  <h3 id=\"mTitle\"></h3><p id=\"mText\"></p><div id=\"mBody\"></div>\n  <div class=\"rowb\"><button id=\"mCopy\">Скопировать</button><button id=\"mClose\">Закрыть</button></div>\n</div></div>\n\n<div id=\"show\" aria-label=\"Показ на экране\">\n  <div id=\"shBody\"><div id=\"shIn\"></div></div>\n  <div id=\"shThesis\"></div>\n  <div id=\"shCount\"></div>\n</div>\n";
+<script id="appjs">var __MARKUP__="<div id=\"lib\">\n  <header class=\"lhead\"><button id=\"lMenu\" type=\"button\" title=\"Меню\" aria-label=\"Меню библиотеки\">☰</button><button id=\"lHome\" type=\"button\" title=\"На главную\" aria-label=\"На главную\">⌂</button><span id=\"lTitle\"></span><nav id=\"lTabs\" aria-label=\"Разделы\"><button type=\"button\" data-lt=\"bible\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z\"/></svg><span>Библия</span></button><button type=\"button\" data-lt=\"plan\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4h14v16H5zM8.5 9l1.5 1.5L13 7.5M8.5 15l1.5 1.5L13 13.5M15.5 9.5h.01M15.5 15.5h.01\"/></svg><span class=\"lt-l\">План чтения</span><span class=\"lt-s\">План</span></button><button type=\"button\" data-lt=\"serm\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v16M8 8h8M6 20h12\"/></svg><span class=\"lt-l\">Мои проповеди</span><span class=\"lt-s\">Проповеди</span></button><button type=\"button\" data-lt=\"talks\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 4h9l3 3v13H6zM9 10h6M9 14h6M9 18h3\"/></svg><span>Конспекты</span></button></nav><div id=\"lCont\"></div><button id=\"lFind\" type=\"button\" title=\"Поиск по Библии (Ctrl+K)\">Поиск</button><button id=\"lPlan\" type=\"button\" title=\"План чтения Библии: Новый Завет по 3 главы в день, Ветхий за 2 года\">План чтения</button><button id=\"lSerm\" type=\"button\" title=\"Готовые проповеди: Кафедра, слайды, файлы\">Мои проповеди</button><button id=\"lTalks\" type=\"button\" title=\"Конспекты чужих проповедей\">Конспекты</button><div id=\"lProg\"></div><span id=\"libSt\" role=\"status\"></span><button id=\"btnTheme\" class=\"thm\" title=\"Ночной режим\">☾</button></header><div id=\"lBack\"></div><nav id=\"lDrawer\" aria-label=\"Меню библиотеки\"><div class=\"ldt\"><span class=\"brand\">VDMA</span><button type=\"button\" class=\"pclose\" id=\"lClose\" aria-label=\"Закрыть меню\">×</button></div><div class=\"lmotto\"><b>Слово Господне пребывает вовек</b><i>Verbum Domini Manet in Aeternum</i><i>Ис. 40:8; 1 Пет. 1:25</i></div><div class=\"lver\">версия 19.12 · 76</div><button id=\"btnSync\" class=\"stdonly\" data-s=\"off\">Синхронизация</button><button id=\"btnBackup\" class=\"cloudonly\">Скачать всю библиотеку</button><label class=\"filebtn cloudonly\" title=\"Файл, скачанный кнопкой «Скачать всю библиотеку»\">Загрузить библиотеку из файла<input id=\"impAll\" type=\"file\" accept=\".json,application/json\"></label><button id=\"lThemeD\" type=\"button\">Ночной режим</button><button id=\"btnHelp2\">Справка</button></nav>\n  <div id=\"libBody\"><aside id=\"bookList\" aria-label=\"Книги\"></aside><div id=\"bookPage\"></div></div>\n</div>\n<div id=\"work\">\n<header>\n  <button id=\"btnLib\" class=\"cloudonly\" title=\"На главную\">Главная</button>\n  <input id=\"title\" aria-label=\"Название отрывка\" placeholder=\"Отрывок, например: Римлянам 5:1–5\">\n  <span class=\"seg wideonly\" id=\"modeSeg\" role=\"group\" aria-label=\"Режим работы\"><button id=\"gStudy\" title=\"Изучение (1)\">Изучение</button><button id=\"gSermon\" title=\"Проповедь (2)\">Проповедь</button></span>\n  <button id=\"btnStatus\" class=\"cloudonly\"></button>\n  <button id=\"btnSheet\" class=\"cloudonly studyonly\">Лист книги</button>\n  <button id=\"btnUndo\" title=\"Отменить последнее действие (Ctrl+Z)\">Отменить</button>\n  <button id=\"btnSave\" class=\"wideonly studyonly\">Сохранить в файл</button>\n  <label class=\"filebtn localonly studyonly\">Открыть файл<input id=\"fileIn\" type=\"file\" accept=\".json,application/json\"></label>\n  <button id=\"btnPng\" class=\"wideonly studyonly\">Схема картинкой (PNG)</button>\n  <span class=\"fsz wideonly sermononly\" title=\"Размер шрифта на экране зала\">Шрифт <button id=\"fsDn\" aria-label=\"Шрифт на экране мельче\">−</button><b id=\"fsVal\">100%</b><button id=\"fsUp\" aria-label=\"Шрифт на экране крупнее\">+</button></span><span class=\"fsz wideonly sermononly\" title=\"Вид экрана зала\">Экран <select id=\"shLook\" aria-label=\"Вид экрана зала\"><option value=\"dark\">тёмный</option><option value=\"light\">светлый</option></select></span>\n  <button id=\"btnShow\" class=\"wideonly sermononly on\" title=\"Слайды на весь экран (P)\">▶ Показ</button>\n  <button id=\"btnKaf\" class=\"wideonly sermononly\" title=\"Ваш текст по блокам во время проповеди: крупно, со слайдом и таймером\">Кафедра</button>\n  <button id=\"btnDocx\" class=\"wideonly sermononly\">Текст в Word</button>\n  <button id=\"btnExport\" class=\"cloudonly wideonly sermononly\" title=\"Отдельный файл для показа в зале, работает без интернета\">Файл для зала</button>\n  <button id=\"btnHelp\" class=\"wideonly\">Справка</button>\n  <span id=\"cloudSt\" class=\"cloudonly\"></span>\n  <span id=\"status\" role=\"status\"></span>\n</header>\n<nav id=\"ptabs\"><button data-p=\"text\">Текст</button><button data-p=\"field\">Разбор</button><button data-p=\"notes\">Заметки</button></nav>\n\n<main id=\"main\">\n  <section id=\"left\" aria-label=\"Исходный текст\">\n    <div class=\"phead\">\n      <h2>Текст</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Что делает клик по слову\"><button id=\"tCut\">Резать</button><button id=\"tNote\">Заметки к словам</button></span>\n      <button id=\"btnEdit\" class=\"ghost\">Изменить текст</button>\n    </div>\n    <div class=\"phead\" id=\"srcTools\">\n      <button id=\"cutVerses\">Резать по стихам</button>\n      <button id=\"cutPunct\">По знакам препинания</button>\n      <button id=\"cutReset\" class=\"ghost\">Убрать все разрезы</button>\n    </div>\n    <div class=\"pbody\"><div id=\"srcWrap\"><div id=\"src\"></div><svg id=\"srcMarks\" aria-hidden=\"true\"></svg></div><div id=\"markList\"></div></div>\n    <div id=\"selBar\"></div>\n    <div id=\"srcEdit\">\n      <textarea id=\"srcText\" aria-label=\"Исходный текст\" placeholder=\"Вставьте сюда текст (Синодальный перевод). Номера стихов можно оставить: они станут маленькими цифрами.\"></textarea>\n      <div class=\"rowb\">\n        <button id=\"srcApply\" class=\"on\">Готово</button>\n        <button id=\"srcCancel\">Отмена</button>\n      </div>\n      <div style=\"color:var(--ink-2);font-size:12px\">Разрезы, заметки и текст проповеди сохранятся. Пропадёт только то, что привязано к удалённым словам. Если что-то пошло не так, есть кнопка «Отменить».</div>\n    </div>\n    <div class=\"hint\" id=\"srcHint\"></div>\n  </section>\n\n  <section id=\"mid\" aria-label=\"Рабочее поле\">\n    <div class=\"phead\">\n      <h2>Рабочее поле</h2>\n      <span class=\"seg\" role=\"group\" aria-label=\"Режим\">\n        <button id=\"mStruct\">Структура</button>\n      </span>\n    </div>\n    <div class=\"pbody\" id=\"midBody\">\n      <div id=\"structure\"></div>\n    </div>\n    <div class=\"hint\" id=\"midHint\"></div>\n  </section>\n\n  <section id=\"right\" aria-label=\"Заметки\">\n    <div class=\"phead\"><h2>Заметки</h2></div>\n    <div class=\"pbody\" id=\"noteBody\">\n      <div id=\"noteHead\"></div>\n      <div id=\"scrWrap\">\n        <label for=\"scr\">На экран</label>\n        <textarea id=\"scr\" rows=\"2\" placeholder=\"Короткий тезис к этому слову\"></textarea>\n        <small>Это увидит зал. Заметка ниже остаётся только у вас.</small>\n      </div>\n      <textarea id=\"notes\" aria-label=\"Заметка\"></textarea>\n      <div id=\"noteList\"></div>\n    </div>\n  </section>\n</main>\n<div id=\"sm\">\n  <section id=\"smL\" aria-label=\"Материалы изучения\">\n    <div class=\"phead\"><h2>Из изучения</h2></div>\n    <div class=\"pbody\"><div id=\"smText\" class=\"tool-mark\"><div class=\"smh\">Текст и пометки</div></div><div id=\"smMat\"></div></div>\n  </section>\n  <section id=\"smM\" aria-label=\"Текст проповеди\">\n    <div class=\"phead\"><h2>Текст проповеди</h2><span id=\"smCount\" class=\"snote\"></span><button id=\"smBuild\">Собрать из разбора</button></div>\n    <div class=\"pbody\" id=\"smBody\">\n      <div class=\"sf\"><label for=\"sTheme\">Название</label><input id=\"sTheme\" placeholder=\"Название проповеди. Первый слайд\"><span></span><label class=\"rdl\"><input type=\"checkbox\" id=\"sRead\"><span id=\"sReadT\">После названия показать полный текст отрывка для чтения</span></label></div>\n      <div id=\"smBlocks\"></div>\n      <button id=\"smAdd\" class=\"ghost\">+ Блок</button>\n      <div class=\"sf\" style=\"margin-top:22px\">\n        <label for=\"sMain\">Главная мысль</label><textarea id=\"sMain\" rows=\"2\" placeholder=\"Одно предложение, которое зал должен унести. Предпоследний слайд\"></textarea>\n        <label for=\"sSum\">Итог</label><textarea id=\"sSum\" rows=\"2\" placeholder=\"К чему зовёт текст. Последний слайд\"></textarea>\n      </div>\n    </div>\n  </section>\n  <section id=\"smR\" aria-label=\"Слайды\">\n    <div class=\"phead\"><h2>Слайды</h2></div>\n    <div class=\"pbody\" id=\"smSlides\"></div>\n  </section>\n</div>\n<footer id=\"wfoot\"><span class=\"brand\">VDMA</span><span class=\"wm\">Слово Господне пребывает вовек</span><span class=\"wr\">Ис. 40:8</span></footer>\n</div>\n\n<datalist id=\"rels\">\n  <option value=\"основание\"><option value=\"причина\"><option value=\"следствие\"><option value=\"цель\"><option value=\"результат\">\n  <option value=\"условие\"><option value=\"уступка\"><option value=\"средство\"><option value=\"образ действия\"><option value=\"время\">\n  <option value=\"пояснение\"><option value=\"противопоставление\"><option value=\"ряд\"><option value=\"вывод\"><option value=\"сравнение\">\n</datalist>\n\n<div id=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mTitle\"><div class=\"box\">\n  <h3 id=\"mTitle\"></h3><p id=\"mText\"></p><div id=\"mBody\"></div>\n  <div class=\"rowb\"><button id=\"mCopy\">Скопировать</button><button id=\"mClose\">Закрыть</button></div>\n</div></div>\n\n<div id=\"show\" aria-label=\"Показ на экране\">\n  <div id=\"shBody\"><div id=\"shIn\"></div></div>\n  <div id=\"shThesis\"></div>\n  <div id=\"shCount\"></div>\n</div>\n";
 (function(){
 "use strict";
 document.getElementById("app").innerHTML=__MARKUP__; if(window.rsThemeSync) rsThemeSync();
@@ -4806,7 +4868,7 @@ async function syncNow(){
     var tr=await syApi("GET","/git/trees/"+encodeURIComponent(br)+"?recursive=1");
     if(tr.truncated) throw Object.assign(new Error("tree"),{code:"tree"});
     var remote={};
-    (tr.tree||[]).forEach(function(t){ var m=/^data\/(passages|bodies|books|talks|sermons|imgs)\/([^\/]+)\.json$/.exec(t.path); if(t.type==="blob"&&m) remote[t.path]={sha:t.sha,c:m[1],id:m[2]}; });
+    (tr.tree||[]).forEach(function(t){ var m=/^data\/([^\/]+)\/([^\/]+)\.json$/.exec(t.path); if(m&&SYNC_COLS.indexOf(m[1])<0) m=null; if(t.type==="blob"&&m) remote[t.path]={sha:t.sha,c:m[1],id:m[2]}; });
     var local={}, all=C.db.dump();
     for(var ci=0;ci<SYNC_COLS.length;ci++){
       var cn=SYNC_COLS[ci], docs=all[cn]||{};
@@ -5351,7 +5413,7 @@ async function smReady(){
    Коллекция plan: state {nt,ot,bnt,bot}; n… — заметки {b,c,v1,v2,q,t,at}; w… — записи прежней версии (только показываются).
    Чтение: [книга, глава с, глава по] или [книга, глава, глава, стих с, стих по] (Пс 118 делится на две части). */
 var PLAN={"ot":[["01",1,2],["01",3,4],["01",5,6],["01",7,8],["19",1,3],["01",9,10],["01",11,13],["01",14,16],["01",17,18],["19",4,6],["01",19,20],["01",21,23],["01",24,24],["01",25,26],["19",7,8],["01",27,28],["01",29,30],["01",31,31],["01",32,33],["19",9,9],["01",34,35],["01",36,36],["01",37,38],["01",39,40],["19",10,13],["01",41,41],["01",42,43],["01",44,45],["01",46,47],["19",14,16],["01",48,50],["02",1,2],["02",3,4],["02",5,6],["19",17,17],["02",7,8],["02",9,10],["02",11,12],["02",13,14],["19",18,20],["02",15,16],["02",17,19],["02",20,21],["02",22,23],["19",21,21],["02",24,25],["02",26,27],["02",28,28],["02",29,29],["19",22,24],["02",30,30],["02",31,32],["02",33,34],["02",35,35],["19",25,26],["02",36,36],["02",37,38],["02",39,39],["02",40,40],["19",27,29],["03",1,3],["03",4,4],["03",5,6],["03",7,7],["19",30,30],["03",8,8],["03",9,10],["03",11,12],["03",13,13],["19",31,32],["03",14,14],["03",15,15],["03",16,16],["03",17,18],["19",33,33],["03",19,19],["03",20,21],["03",22,22],["03",23,23],["19",34,35],["03",24,24],["03",25,25],["03",26,26],["03",27,27],["19",36,36],["04",1,1],["04",2,2],["04",3,3],["04",4,4],["19",37,37],["04",5,6],["04",7,7],["04",8,9],["04",10,10],["19",38,39],["04",11,11],["04",12,13],["04",14,14],["04",15,15],["19",40,42],["04",16,17],["04",18,19],["04",20,21],["04",22,23],["19",43,43],["04",24,25],["04",26,26],["04",27,28],["04",29,30],["19",44,45],["04",31,31],["04",32,32],["04",33,33],["04",34,34],["19",46,47],["04",35,36],["05",1,1],["05",2,2],["05",3,3],["19",48,48],["05",4,4],["05",5,5],["05",6,6],["05",7,8],["19",49,49],["05",9,10],["05",11,11],["05",12,12],["05",13,14],["19",50,52],["05",15,16],["05",17,18],["05",19,20],["05",21,22],["19",53,54],["05",23,24],["05",25,26],["05",27,27],["05",28,28],["19",55,56],["05",29,30],["05",31,31],["05",32,32],["05",33,34],["19",57,58],["06",1,3],["06",4,6],["06",7,8],["06",9,10],["19",59,60],["06",11,12],["06",13,14],["06",15,15],["06",16,18],["19",61,62],["06",19,20],["06",21,22],["06",23,24],["07",1,2],["19",63,64],["07",3,4],["07",5,6],["07",7,8],["07",9,9],["19",65,66],["07",10,11],["07",12,14],["07",15,17],["07",18,19],["19",67,67],["07",20,21],["08",1,4],["09",1,2],["09",3,6],["19",68,68],["09",7,9],["09",10,12],["09",13,14],["09",15,16],["19",69,70],["09",17,17],["09",18,19],["09",20,21],["09",22,23],["19",71,71],["09",24,25],["09",26,28],["09",29,31],["10",1,2],["19",72,72],["10",3,5],["10",6,7],["10",8,10],["10",11,12],["19",73,74],["10",13,14],["10",15,16],["10",17,18],["10",19,20],["19",75,76],["10",21,22],["10",23,24],["11",1,1],["11",2,2],["19",77,77],["11",3,4],["11",5,6],["11",7,7],["11",8,8],["19",78,79],["11",9,10],["11",11,12],["11",13,14],["11",15,16],["19",80,81],["11",17,18],["11",19,20],["11",21,22],["21",1,2],["19",82,83],["21",3,4],["21",5,6],["21",7,7],["21",8,9],["19",84,85],["21",10,12],["22",1,2],["22",3,5],["22",6,8],["19",86,87],["12",1,3],["12",4,5],["12",6,7],["12",8,9],["19",88,88],["12",10,11],["12",12,13],["12",14,15],["12",16,17],["19",89,90],["12",18,19],["12",20,21],["12",22,23],["12",24,25],["19",91,92],["32",1,4],["29",1,2],["29",3,3],["30",1,3],["19",93,94],["30",4,5],["30",6,7],["30",8,9],["28",1,2],["19",95,96],["28",3,5],["28",6,8],["28",9,11],["28",12,14],["19",97,100],["33",1,2],["33",3,5],["33",6,7],["23",1,1],["19",101,101],["23",2,3],["23",4,5],["23",6,7],["23",8,9],["19",102,102],["23",10,10],["23",11,13],["23",14,14],["23",15,17],["19",103,103],["23",18,20],["23",21,22],["23",23,24],["23",25,26],["19",104,104],["23",27,28],["23",29,29],["23",30,31],["23",32,33],["19",105,105],["23",34,36],["23",37,37],["23",38,39],["23",40,40],["19",106,106],["23",41,41],["23",42,43],["23",44,44],["23",45,46],["19",107,108],["23",47,48],["23",49,50],["23",51,52],["23",53,55],["19",109,111],["23",56,57],["23",58,59],["23",60,61],["23",62,64],["19",112,113],["23",65,66],["34",1,3],["36",1,3],["35",1,2],["19",114,116],["35",3,3],["24",1,1],["24",2,2],["24",3,3],["19",117,117],["24",4,4],["24",5,5],["24",6,6],["24",7,7],["19",118,118,1,88],["24",8,9],["24",10,11],["24",12,13],["24",14,15],["19",118,118,89,176],["24",16,17],["24",18,19],["24",20,21],["24",22,22],["19",119,123],["24",23,23],["24",24,25],["24",26,26],["24",27,28],["19",124,128],["24",29,29],["24",30,30],["24",31,31],["24",32,32],["19",129,131],["24",33,33],["24",34,35],["24",36,36],["24",37,38],["19",132,134],["24",39,40],["24",41,42],["24",43,44],["24",45,47],["19",135,136],["24",48,48],["24",49,49],["24",50,50],["24",51,51],["19",137,138],["24",52,52],["25",1,2],["25",3,3],["25",4,4],["19",139,141],["25",5,5],["31",1,1],["26",1,1],["26",2,3],["19",142,143],["26",4,5],["26",6,7],["26",8,9],["26",10,11],["19",144,144],["26",12,12],["26",13,13],["26",14,15],["26",16,16],["19",145,147],["26",17,17],["26",18,19],["26",20,20],["26",21,21],["19",148,150],["26",22,22],["26",23,23],["26",24,24],["26",25,26],["20",1,1],["26",27,27],["26",28,29],["26",30,31],["26",32,32],["20",2,2],["26",33,33],["26",34,35],["26",36,36],["26",37,38],["20",3,3],["26",39,39],["26",40,40],["26",41,42],["26",43,43],["20",4,5],["26",44,44],["26",45,45],["26",46,47],["26",48,48],["20",6,6],["27",1,1],["27",2,2],["27",3,3],["27",4,4],["20",7,7],["27",5,5],["27",6,6],["27",7,7],["27",8,8],["20",8,8],["27",9,10],["27",11,11],["27",12,12],["18",1,2],["20",9,10],["18",3,4],["18",5,5],["18",6,6],["18",7,8],["20",11,11],["18",9,9],["18",10,11],["18",12,12],["18",13,14],["20",12,12],["18",15,15],["18",16,17],["18",18,19],["18",20,20],["20",13,13],["18",21,21],["18",22,22],["18",23,24],["18",25,27],["20",14,14],["18",28,28],["18",29,29],["18",30,30],["18",31,31],["20",15,15],["18",32,32],["18",33,33],["18",34,34],["18",35,36],["20",16,16],["18",37,37],["18",38,38],["18",39,39],["18",40,40],["20",17,18],["18",41,42],["13",1,2],["13",3,5],["13",6,7],["20",19,19],["13",8,9],["13",10,11],["13",12,13],["13",14,15],["20",20,20],["13",16,17],["13",18,21],["13",22,23],["13",24,25],["20",21,21],["13",26,27],["13",28,29],["14",1,4],["14",5,6],["20",22,22],["14",7,9],["14",10,12],["14",13,15],["14",16,18],["20",23,23],["14",19,20],["14",21,23],["14",24,25],["14",26,28],["20",24,24],["14",29,30],["14",31,32],["14",33,34],["14",35,36],["20",25,25],["15",1,2],["15",3,5],["15",6,7],["15",8,9],["20",26,26],["15",10,10],["37",1,2],["38",1,2],["38",3,5],["20",27,27],["38",6,7],["38",8,9],["38",10,12],["38",13,14],["20",28,28],["17",1,3],["17",4,7],["17",8,10],["16",1,3],["20",29,29],["16",4,6],["16",7,7],["16",8,9],["16",10,11],["20",30,30],["16",12,12],["16",13,13],["39",1,2],["39",3,4],["20",31,31]],"nt":[[["40",1,3]],[["40",4,6]],[["40",7,9]],[["40",10,12]],[["40",13,15]],[["40",16,18]],[["40",19,21]],[["40",22,24]],[["40",25,27]],[["40",28,28],["41",1,2]],[["41",3,5]],[["41",6,8]],[["41",9,11]],[["41",12,14]],[["41",15,16],["42",1,1]],[["42",2,4]],[["42",5,7]],[["42",8,10]],[["42",11,13]],[["42",14,16]],[["42",17,19]],[["42",20,22]],[["42",23,24],["43",1,1]],[["43",2,4]],[["43",5,7]],[["43",8,10]],[["43",11,13]],[["43",14,16]],[["43",17,19]],[["43",20,21],["44",1,1]],[["44",2,4]],[["44",5,7]],[["44",8,10]],[["44",11,13]],[["44",14,16]],[["44",17,19]],[["44",20,22]],[["44",23,25]],[["44",26,28]],[["45",1,3]],[["45",4,5],["46",1,1]],[["46",2,4]],[["46",5,5],["47",1,2]],[["47",3,3],["48",1,2]],[["48",3,5]],[["49",1,1],["50",1,1],["51",1,1]],[["52",1,3]],[["52",4,6]],[["52",7,9]],[["52",10,12]],[["52",13,15]],[["52",16,16],["53",1,2]],[["53",3,5]],[["53",6,8]],[["53",9,11]],[["53",12,14]],[["53",15,16],["54",1,1]],[["54",2,4]],[["54",5,7]],[["54",8,10]],[["54",11,13]],[["55",1,3]],[["55",4,6]],[["56",1,3]],[["56",4,6]],[["57",1,3]],[["57",4,4],["58",1,2]],[["58",3,4],["59",1,1]],[["59",2,4]],[["59",5,5],["60",1,2]],[["60",3,3],["61",1,2]],[["61",3,5]],[["61",6,6],["62",1,2]],[["62",3,4],["63",1,1]],[["63",2,3],["64",1,1]],[["65",1,3]],[["65",4,6]],[["65",7,9]],[["65",10,12]],[["65",13,13],["66",1,2]],[["66",3,5]],[["66",6,8]],[["66",9,11]],[["66",12,14]],[["66",15,17]],[["66",18,20]],[["66",21,22]]]};
-var PL={st:{nt:0,ot:0,bm:{nt:null,ot:null}},W:{},N:{},ready:false,tab:"today",sel:null,reading:null,scrollTo:null,q:null};
+var PL={st:{nt:0,ot:0,bm:{nt:null,ot:null}},W:{},N:{},LOG:{},ready:false,tab:"today",sel:null,reading:null,scrollTo:null,q:null};
 var OTN=PLAN.ot.length, NTN=PLAN.nt.length;
 function plBk(b){ var x=bookById(b); return x?x.s:b; }
 function plRef1(r){
@@ -5368,11 +5430,11 @@ function plPut(id,doc){
 }
 function plSaveState(){ return plPut("state",{nt:PL.st.nt,ot:PL.st.ot,bnt:PL.st.bm.nt||null,bot:PL.st.bm.ot||null,at:Date.now()}); }
 function plFromSnap(q){
-  var st={nt:0,ot:0,bm:{nt:null,ot:null}}, W={}, N={};
+  var st={nt:0,ot:0,bm:{nt:null,ot:null}}, W={}, N={}, LG={};
   q.docs.forEach(function(d){ var v=d.data(), id=d.id;
     if(id==="state"){ st.nt=v.nt|0; st.ot=Math.min(v.ot|0,OTN); st.bm={nt:v.bnt||null,ot:v.bot||null}; }
-    else if(/^w\d{3}$/.test(id)) W[id]=clone(v); else if(/^n/.test(id)) N[id]=clone(v); });
-  PL.st=st; PL.W=W; PL.N=N; PL.ready=true;
+    else if(/^w\d{3}$/.test(id)) W[id]=clone(v); else if(/^n/.test(id)) N[id]=clone(v); else if(/^l/.test(id)) LG[id]=clone(v); });
+  PL.st=st; PL.W=W; PL.N=N; PL.LOG=LG; PL.ready=true;
 }
 /* чтение в читалке книги */
 function plSeq(k,i){
@@ -5485,7 +5547,7 @@ function plCard(k){
     (back?'<button class="ghost" data-pl="'+k+'back"'+dis+' title="Вернуть предыдущее чтение">↶</button>':'')+'</div></section>';
 }
 function plTodayHTML(){
-  return plProg()+plCard("nt")+(PL.st.ot>=OTN?'<section class="plc"><div class="plr">Ветхий Завет прочитан</div></section>':plCard("ot"));
+  return plBackHTML()+plProg()+plWeekHTML()+plCard("nt")+(PL.st.ot>=OTN?'<section class="plc"><div class="plr">Ветхий Завет прочитан</div></section>':plCard("ot"));
 }
 function plNoteFor(i){ var w=PL.W["w"+("00"+(Math.floor(i/5)+1)).slice(-3)]; var n=w&&w.n&&w.n[String(i%5+1)]; return n&&(n.s||n.g||n.r)?n:null; }
 function plSelHTML(){
@@ -5517,12 +5579,170 @@ function plNotesHTML(){
   for(var i=0;i<OTN;i++){ var o=plNoteFor(i); if(o) h+='<section class="plc pln"><div class="pll"><b>'+esc(plRef("ot",i))+'</b></div>'+['s','g','r'].map(function(k){ return o[k]?'<p>'+esc(o[k])+'</p>':''; }).join("")+'</section>'; }
   return h||'<p class="snote">Во время чтения по плану дважды коснитесь стиха — откроется заметка.</p>';
 }
+/* ---------- итоги плана: журнал чтений, темп, календарь, вехи ----------
+   Каждое «Прочитано» — отдельная запись plan/l… {k,n,at}: k — "nt"|"ot", n — номер чтения по счёту (для НЗ с учётом кругов).
+   Отдельные записи, а не один документ: два устройства не затрут друг друга при синхронизации.
+   Цель недели: НЗ 7 чтений (3 главы в день), ВЗ 5. Считаем недели, а не дни подряд: пропуск дня ничего не обнуляет. */
+var PLG={nt:7,ot:5}, PLMON=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+function plLogAdd(k,n){ var id="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), v={k:k,n:n,at:Date.now()}; PL.LOG[id]=v; plPut(id,v); }
+function plLogUndo(k,n){
+  var best=null; Object.keys(PL.LOG).forEach(function(id){ var v=PL.LOG[id]; if(v.k===k&&v.n===n&&(!best||v.at>PL.LOG[best].at)) best=id; });
+  if(best){ delete PL.LOG[best]; C.db.doc("plan/"+best).delete().catch(function(){}); }
+}
+function plLogs(){ return Object.keys(PL.LOG).map(function(id){ return PL.LOG[id]; }).filter(function(v){ return v&&v.at; }).sort(function(a,b){ return a.at-b.at; }); }
+function plDay0(t){ var d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); }
+function plWeek0(t){ var d=new Date(plDay0(t)); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.getTime(); }
+function plAddDays(t,n){ var d=new Date(t); d.setDate(d.getDate()+n); return d.getTime(); }
+function plDM(t){ var d=new Date(t); return d.getDate()+" "+PLMON[d.getMonth()]; }
+function plDMY(t){ var d=new Date(t); return d.getDate()+" "+PLMON[d.getMonth()]+" "+d.getFullYear(); }
+function plPlural(n,a,b,c){ var m=n%100, l=n%10; return n+" "+(m>10&&m<15?c:l===1?a:l>1&&l<5?b:c); }
+/* объём каждого чтения: главы (часть главы — долей) и стихи */
+function plSize(k,i){
+  var key=k+i, M=plSize.m||(plSize.m={}); if(M[key]) return M[key];
+  var ch=0, vs=0;
+  plSegs(k,i).forEach(function(s){ var bk=bookById(s[0]), V=bk?bk.v:[];
+    if(s.length>3){ var n=s[4]-s[3]+1; vs+=n; ch+=V[s[1]-1]?n/V[s[1]-1]:0; }
+    else for(var c=s[1];c<=s[2];c++){ ch++; vs+=V[c-1]||0; } });
+  return (M[key]={ch:ch,vs:vs});
+}
+function plSum(k,a,b){ var r={ch:0,vs:0}; for(var i=a;i<b;i++){ var z=plSize(k,i); r.ch+=z.ch; r.vs+=z.vs; } return r; }
+function plTotals(){
+  var nr=Math.floor(PL.st.nt/NTN), ni=PL.st.nt%NTN, fullNT=plSum("nt",0,NTN), partNT=plSum("nt",0,ni), ot=plSum("ot",0,PL.st.ot), allOT=plSum("ot",0,OTN);
+  return {ch:Math.round(nr*fullNT.ch+partNT.ch+ot.ch), vs:nr*fullNT.vs+partNT.vs+ot.vs,
+    /* доля Библии, прочитанной хотя бы раз */
+    bible:((nr?fullNT.ch:partNT.ch)+ot.ch)/(fullNT.ch+allOT.ch), rounds:nr};
+}
+/* книги: в порядке плана, сколько чтений каждой уже пройдено */
+function plBooks(k){
+  var out=[], idx={}, n=k==="nt"?NTN:OTN, done=k==="nt"?PL.st.nt%NTN:PL.st.ot;
+  for(var i=0;i<n;i++) plSegs(k,i).forEach(function(s){ var b=s[0], x=idx[b];
+    if(!x){ x=idx[b]={b:b,t:0,d:0,last:i}; out.push(x); }
+    x.t++; if(i<done) x.d++; x.last=i; });
+  return out;
+}
+function plWeekCounts(logs,w0){ var r={nt:0,ot:0}; logs.forEach(function(v){ if(plWeek0(v.at)===w0) r[v.k]++; }); return r; }
+function plPace(logs,k){
+  /* темп за последние 4 недели (или с первого чтения, если журнал моложе), в чтениях за неделю */
+  var now=Date.now(), from=Math.max(now-28*864e5, logs.length?logs[0].at:now), days=Math.max(7,(now-from)/864e5);
+  var n=logs.filter(function(v){ return v.k===k&&v.at>=from; }).length;
+  return {perWeek:n/days*7, n:n};
+}
+function plGoalBar(lbl,n,g){
+  var ok=n>=g;
+  return '<div class="plg"><span>'+lbl+'</span><span class="plg-b" role="img" aria-label="'+lbl+': '+n+' из '+g+'"><i style="width:'+Math.min(100,n/g*100)+'%"></i></span><b>'+(ok?'✓ ':'')+n+' из '+g+'</b></div>';
+}
+function plWeekHTML(){
+  var logs=plLogs(), w=plWeekCounts(logs,plWeek0(Date.now()));
+  return '<div class="plwkg"><div class="pll">Эта неделя</div>'+plGoalBar("НЗ",w.nt,PLG.nt)+(PL.st.ot<OTN?plGoalBar("ВЗ",w.ot,PLG.ot):'')+'</div>';
+}
+function plBackHTML(){
+  var logs=plLogs(); if(!logs.length) return "";
+  var gap=(plDay0(Date.now())-plDay0(logs[logs.length-1].at))/864e5;
+  return gap>=3?'<div class="plback">С возвращением. Продолжаем с того места, где остановились.</div>':'';
+}
+/* графики */
+function plBarsHTML(logs){
+  var w0=plWeek0(Date.now()), W=[], mx=PLG.nt+PLG.ot;
+  for(var j=11;j>=0;j--){ var s=plAddDays(w0,-7*j), c=plWeekCounts(logs,s), n=c.nt+c.ot; W.push({s:s,n:n,c:c}); if(n>mx) mx=n; }
+  var goal=PLG.nt+(PL.st.ot<OTN?PLG.ot:0);
+  return '<div class="plchart"><div class="plbars" style="--goal:'+(goal/mx*100)+'%"><span class="plgoal"><em>цель '+goal+'</em></span>'+W.map(function(x,j){
+      var cap=plDM(x.s)+' – '+plDM(plAddDays(x.s,6))+': '+plPlural(x.n,"чтение","чтения","чтений")+' (НЗ '+x.c.nt+', ВЗ '+x.c.ot+')';
+      return '<button class="plbar1'+(j===11?' cur':'')+'" data-cap="'+esc(cap)+'" aria-label="'+esc(cap)+'"><i style="height:'+(x.n/mx*100)+'%"></i></button>'; }).join("")+
+    '</div><div class="plbx"><span>'+plDM(W[0].s)+'</span><span>эта неделя</span></div><div class="plcap" aria-live="polite">'+esc('Эта неделя: '+plPlural(W[11].n,"чтение","чтения","чтений"))+'</div></div>';
+}
+function plCalHTML(logs){
+  var byDay={}; logs.forEach(function(v){ var d=plDay0(v.at); byDay[d]=(byDay[d]||0)+1; });
+  var today=plDay0(Date.now()), w0=plWeek0(today), start=plAddDays(w0,-7*15), cols="", mon="", lastM=-1, days=0;
+  for(var c=0;c<16;c++){
+    var ws=plAddDays(start,7*c), m=new Date(ws).getMonth();
+    var nm=c<15?new Date(plAddDays(ws,7)).getMonth():m;
+    mon+='<span>'+(m!==lastM&&nm===m?PLMON[m]:'')+'</span>'; lastM=m;
+    cols+='<div class="plcol">';
+    for(var r=0;r<7;r++){ var d=plAddDays(ws,r), n=byDay[d]||0;
+      if(d>today){ cols+='<i class="fut"></i>'; continue; }
+      if(n) days++;
+      var cap=plDM(d)+': '+(n?plPlural(n,"чтение","чтения","чтений"):"без чтения");
+      cols+='<button class="plcell h'+Math.min(n,3)+(d===today?' td':'')+'" data-cap="'+esc(cap)+'" aria-label="'+esc(cap)+'"></button>'; }
+    cols+='</div>';
+  }
+  return '<div class="plchart"><div class="plmon">'+mon+'</div><div class="plcal"><div class="plwd"><span>пн</span><span></span><span>ср</span><span></span><span>пт</span><span></span><span></span></div>'+cols+'</div>'+
+    '<div class="plleg"><span>меньше</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><span>больше</span></div><div class="plcap" aria-live="polite">'+plPlural(days,"день","дня","дней")+' с чтением за 16 недель</div></div>';
+}
+/* вехи: группы книг ВЗ и круги НЗ; дата — из журнала, если веха пройдена при нём */
+var PLMS=[["Пятикнижие",1,5],["Исторические книги",6,17],["Книги мудрости",18,22],["Большие пророки",23,27],["Малые пророки",28,39]];
+function plMilestones(logs){
+  var at=function(k,n){ for(var j=logs.length-1;j>=0;j--) if(logs[j].k===k&&logs[j].n===n) return logs[j].at; return 0; };
+  var got=[], next=[], bks={}; plBooks("ot").forEach(function(x){ bks[x.b]=x; });
+  PLMS.forEach(function(m){ var last=-1;
+    for(var b=m[1];b<=m[2];b++){ var x=bks[("0"+b).slice(-2)]; if(x&&x.last>last) last=x.last; }
+    if(last<0) return;
+    if(PL.st.ot>last) got.push({t:m[0],at:at("ot",last)}); else next.push({t:m[0],left:last+1-PL.st.ot}); });
+  if(PL.st.ot>=OTN/2) got.push({t:"Половина Ветхого Завета",at:at("ot",OTN/2-1)}); else next.push({t:"Половина Ветхого Завета",left:OTN/2-PL.st.ot});
+  for(var r=1;r*NTN<=PL.st.nt;r++) got.push({t:"Новый Завет — "+r+"-й раз",at:at("nt",r*NTN-1)});
+  next.push({t:"Новый Завет — "+(Math.floor(PL.st.nt/NTN)+1)+"-й раз",left:NTN-PL.st.nt%NTN});
+  got.sort(function(a,b){ return (b.at||0)-(a.at||0); }); next.sort(function(a,b){ return a.left-b.left; });
+  return {got:got,next:next[0]};
+}
+function plMemoryNote(){
+  var old=Object.keys(PL.N).map(function(id){ return PL.N[id]; }).filter(function(n){ return n.at&&Date.now()-n.at>7*864e5&&(n.t||n.q); });
+  if(!old.length) return "";
+  var n=old[Math.floor(plDay0(Date.now())/864e5)%old.length], wk=Math.round((Date.now()-n.at)/(7*864e5));
+  var ago=wk<5?plPlural(wk,"неделю","недели","недель")+" назад":plPlural(Math.round(wk/4.35),"месяц","месяца","месяцев")+" назад";
+  return '<section class="plc pln"><div class="pll"><b>'+esc(plNRef(n))+'</b><span>'+ago+'</span></div><blockquote>'+esc(n.q)+'</blockquote>'+(n.t?'<p>'+esc(n.t)+'</p>':'')+
+    '<div class="rowb"><button class="ghost" data-plgo="'+n.b+'|'+n.c+'|'+n.v1+'">Открыть место</button></div></section>';
+}
+function plStatsHTML(){
+  var logs=plLogs(), T=plTotals(), h="", nr=Math.floor(PL.st.nt/NTN), ni=PL.st.nt%NTN;
+  h+='<div class="plhero"><b>'+Math.floor(T.bible*100)+'%</b><span>Библии прочитано хотя бы один раз</span></div>';
+  h+='<div class="plkpi"><div><span>Новый Завет</span><b>'+(nr+1)+'-й круг · '+Math.floor(ni/NTN*100)+'%</b><em>'+(nr?'прочитан '+plPlural(nr,"раз","раза","раз")+' · ':'')+'осталось '+plPlural(NTN-ni,"чтение","чтения","чтений")+'</em></div>'+
+     '<div><span>Ветхий Завет</span><b>'+Math.floor(PL.st.ot/OTN*100)+'%</b><em>'+(PL.st.ot>=OTN?'прочитан':'неделя '+(Math.floor(PL.st.ot/5)+1)+' из 104')+'</em></div></div>';
+  h+='<h3>Эта неделя</h3>'+plWeekHTML().replace('<div class="pll">Эта неделя</div>','');
+  /* недели с чтением — без счётчика «подряд», который обнуляется */
+  if(logs.length){ var w0=plWeek0(Date.now()), first=plWeek0(logs[0].at), span=Math.min(8,Math.round((w0-first)/(7*864e5))+1), withR=0;
+    for(var j=0;j<span;j++){ var c=plWeekCounts(logs,plAddDays(w0,-7*j)); if(c.nt+c.ot) withR++; }
+    h+='<p class="plnote">Недель с чтением: '+withR+' из '+(span===1?'1 (журнал ведётся с этой недели)':'последних '+span)+'</p>'; }
+  h+='<h3>Темп и прогноз</h3>';
+  var enough=logs.length>=3&&(Date.now()-logs[0].at)>=5*864e5;
+  if(!enough) h+='<p class="plnote">Прогноз появится, когда наберётся неделя чтений.</p>';
+  else {
+    var pn=plPace(logs,"nt"), po=plPace(logs,"ot"), row=function(lbl,p,goal,left,what){
+      var t=p.perWeek>0?Date.now()+left/p.perWeek*7*864e5:0;
+      return '<div class="plpace"><span>'+lbl+'</span><b>'+(Math.round(p.perWeek*10)/10).toString().replace(".",",")+' в неделю</b><em>по плану '+goal+'</em>'+
+        '<p>'+(t?what+' — примерно '+plDMY(t):'Пока нет чтений за последние недели')+'</p></div>'; };
+    h+=row("Новый Завет",pn,PLG.nt,NTN-ni,"Круг закончится");
+    if(PL.st.ot<OTN) h+=row("Ветхий Завет",po,PLG.ot,OTN-PL.st.ot,"Весь Ветхий Завет");
+  }
+  h+='<h3>Ритм по неделям</h3>'+plBarsHTML(logs);
+  h+='<h3>Дни с чтением</h3>'+plCalHTML(logs);
+  var M=plMilestones(logs);
+  h+='<h3>Вехи</h3>'+(M.next?'<div class="plms next"><span>Следующая</span><b>'+esc(M.next.t)+'</b><em>осталось '+plPlural(M.next.left,"чтение","чтения","чтений")+'</em></div>':'')+
+    M.got.map(function(m){ return '<div class="plms"><span>✓</span><b>'+esc(m.t)+'</b><em>'+(m.at?plDMY(m.at):'')+'</em></div>'; }).join("");
+  var bo=plBooks("ot"), bn=plBooks("nt"), chip=function(x){ var p=x.d/x.t; return '<span class="plbkc'+(p>=1?' ok':p>0?' part':'')+'">'+esc(plBk(x.b))+(p>0&&p<1?' <i>'+Math.floor(p*100)+'%</i>':'')+'</span>'; };
+  h+='<h3>Книги</h3><p class="plnote">Ветхий Завет: '+bo.filter(function(x){ return x.d>=x.t; }).length+' из '+bo.length+'</p><div class="plbks">'+bo.map(chip).join("")+'</div>'+
+     '<p class="plnote">Новый Завет, текущий круг: '+bn.filter(function(x){ return x.d>=x.t; }).length+' из '+bn.length+'</p><div class="plbks">'+bn.map(chip).join("")+'</div>';
+  var days={}; logs.forEach(function(v){ days[plDay0(v.at)]=1; });
+  h+='<h3>Всего</h3><div class="pltot"><div><b>'+T.ch+'</b><span>'+plPlural(T.ch,"глава","главы","глав").replace(/^\d+ /,"")+'</span></div><div><b>'+T.vs.toLocaleString("ru")+'</b><span>'+plPlural(T.vs,"стих","стиха","стихов").replace(/^\d+ /,"")+'</span></div>'+
+     '<div><b>'+Object.keys(days).length+'</b><span>дней с чтением</span></div><div><b>'+Object.keys(PL.N).length+'</b><span>заметок</span></div></div>';
+  var mem=plMemoryNote(); if(mem) h+='<h3>Из ваших заметок</h3>'+mem;
+  return h;
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-cap]");
+  if(b){ var ch=b.closest(".plchart"), c=ch&&ch.querySelector(".plcap"); if(c) c.textContent=b.dataset.cap; [].forEach.call(ch.querySelectorAll(".sel"),function(x){ x.classList.remove("sel"); }); b.classList.add("sel"); return; }
+  b=e.target.closest&&e.target.closest("[data-plgo]"); if(!b) return;
+  var p=b.dataset.plgo.split("|"); PL.reading=null; L.view="bible"; L.book=p[0]; L.tab="read"; L.ch=+p[1]; L.a=L.b=null; renderLib(); $("#bookPage").scrollTop=0;
+  var tries=0; (function go(){ var v=document.querySelector('#reader .vs[data-v="'+p[2]+'"]'); if(v){ v.scrollIntoView({block:"center"}); return; } if(++tries<40) setTimeout(go,50); })();
+});
+document.addEventListener("mouseover",function(e){
+  var b=e.target.closest&&e.target.closest(".plchart [data-cap]"); if(!b) return;
+  var c=b.closest(".plchart").querySelector(".plcap"); if(c) c.textContent=b.dataset.cap;
+});
 function renderPlanPage(top){
   var el=$("#bookPage"); $("#lib").classList.add("show-book");
   var sc=el.scrollTop;
   el.innerHTML='<div class="pl"><div class="bhead"><button data-pl="home" class="narrowonly">← Книги</button><h1>План чтения</h1></div>'+
-    '<div class="seg btabs">'+[["today","Сегодня"],["all","Весь план"],["notes","Заметки"]].map(function(t){ return '<button data-pltab="'+t[0]+'"'+(PL.tab===t[0]?' class="on"':'')+'>'+t[1]+'</button>'; }).join("")+'</div>'+
-    (PL.tab==="all"?plAllHTML():PL.tab==="notes"?plNotesHTML():plTodayHTML())+'</div>';
+    '<div class="seg btabs">'+[["today","Сегодня"],["stats","Итоги"],["all","Весь план"],["notes","Заметки"]].map(function(t){ return '<button data-pltab="'+t[0]+'"'+(PL.tab===t[0]?' class="on"':'')+'>'+t[1]+'</button>'; }).join("")+'</div>'+
+    (PL.tab==="all"?plAllHTML():PL.tab==="stats"?plStatsHTML():PL.tab==="notes"?plNotesHTML():plTodayHTML())+'</div>';
   el.scrollTop=top?0:sc;
 }
 function plAct(b){
@@ -5536,8 +5756,8 @@ function plAct(b){
   if(a==="selx"){ PL.sel=null; renderPlanPage(); return; }
   if(!PL.ready) return;
   if(a==="rdone"){ var rk=PL.reading.k; PL.reading=null; plAct({dataset:{pl:rk+"done"}}); setLibView("plan"); return; }
-  if(a==="ntdone"||a==="otdone"){ var k=a.slice(0,2); i=plCur(k); if(k==="nt") PL.st.nt++; else PL.st.ot++; PL.st.bm[k]=null; plSaveState(); if(L.view==="plan") renderPlanPage(true); libSt("✓ "+plRef(k,i)); return; }
-  if(a==="ntback"||a==="otback"){ var kb=a.slice(0,2); if(kb==="nt") PL.st.nt=Math.max(0,PL.st.nt-1); else PL.st.ot=Math.max(0,PL.st.ot-1); PL.st.bm[kb]=null; plSaveState(); renderPlanPage(); return; }
+  if(a==="ntdone"||a==="otdone"){ var k=a.slice(0,2); i=plCur(k); plLogAdd(k,PL.st[k]); if(k==="nt") PL.st.nt++; else PL.st.ot++; PL.st.bm[k]=null; plSaveState(); if(L.view==="plan") renderPlanPage(true); libSt("✓ "+plRef(k,i)); return; }
+  if(a==="ntback"||a==="otback"){ var kb=a.slice(0,2); if(kb==="nt") PL.st.nt=Math.max(0,PL.st.nt-1); else PL.st.ot=Math.max(0,PL.st.ot-1); plLogUndo(kb,PL.st[kb]); PL.st.bm[kb]=null; plSaveState(); renderPlanPage(); return; }
   if(a==="setcur"){ var s=PL.sel; if(s.k==="nt") PL.st.nt=Math.floor(PL.st.nt/NTN)*NTN+s.i; else PL.st.ot=s.i; PL.st.bm[s.k]=null; PL.sel=null; plSaveState(); renderPlanPage(true); return; }
 }
 document.addEventListener("click",function(e){
@@ -5637,7 +5857,7 @@ $("#btnBackup").addEventListener("click",async function(){
     tkFlush();
     var qi=await C.db.collection("imgs").limit(1000).get(), imgs={};
     qi.docs.forEach(function(d){ imgs[d.id]=d.data(); });
-    var qp=await C.db.collection("plan").limit(500).get(), plan={};
+    var qp=await C.db.collection("plan").limit(20000).get(), plan={};
     qp.docs.forEach(function(d){ plan[d.id]=d.data(); });
     var json=JSON.stringify({kind:"razbor-slova-backup",v:1,at:Date.now(),passages:C.P,books:C.BK,bodies:bodies,talks:C.TK,sermons:C.SM,imgs:imgs,plan:plan});
     libSt("");
@@ -6593,7 +6813,7 @@ function oldLocal(){
     if(L.view==="serm"){ renderSermList(); if(SM.cur&&!C.SM[SM.cur]) SM.cur=null; renderSermPage(); }
     else if(L.book&&L.tab==="list") renderBookPage();
   },function(){});
-  db.collection("plan").limit(500).onSnapshot(function(q){
+  db.collection("plan").limit(20000).onSnapshot(function(q){
     plFromSnap(q);
     if(view==="lib"&&L.view==="plan") renderPlanPage();
   },function(){});
